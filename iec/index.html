@@ -93,6 +93,8 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weigh
 .ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.ctrl button{background:#22334d;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700}.ctrl button.off,.ctrl .end{background:var(--bad)}
 .side{display:flex;flex-direction:column;gap:10px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:#16253c;border-radius:10px;aspect-ratio:4/3;display:grid;place-items:center;font-size:12px;position:relative}.tile span{position:absolute;bottom:4px}
 .chat{background:#fff;color:var(--ink);border-radius:12px;display:flex;flex-direction:column;flex:1;min-height:220px}.chat .ms{flex:1;overflow:auto;padding:10px;font-size:13px;max-height:260px}.chat .ms p{margin:0 0 6px}.chat form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--bd)}
+.lp{display:grid;grid-template-columns:280px 1fr;gap:16px}.lsd{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:14px;align-self:start;position:sticky;top:90px}.lsd a{display:block;padding:9px 10px;border-radius:8px;font-size:13.5px;margin-top:3px}.lsd a.on{background:var(--tl2);color:var(--tl);font-weight:800}.lsd a.lk{opacity:.5;cursor:not-allowed}.lmain{min-width:0}.qz h4{font-size:18px}.qz .opt{margin-bottom:8px;cursor:pointer}.meet{width:100%;height:72vh;min-height:480px;border:0;border-radius:16px;background:#0b1626;margin:10px 0}
+@media(max-width:960px){.lp{grid-template-columns:1fr}.lsd{position:static}}
 @media(max-width:1180px){nav#mn{gap:10px;font-size:12.5px}.logo small{display:none}}
 @media(max-width:960px){nav#mn{display:none}nav#mn.open{display:flex;flex-direction:column;position:absolute;top:72px;inset-inline:0;background:#fff;padding:10px 20px;border-bottom:1px solid var(--bd);box-shadow:0 10px 20px #0001}nav#mn.open a{padding:10px 0}.burger{display:block}
 .hg,.g2c,.gov,.cbanner,.vgrid{grid-template-columns:1fr}.cards3,.grid3,.grid4,.g3,.fg{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.tl{grid-template-columns:repeat(3,1fr);row-gap:18px}.tl:before{display:none}.hero h1{font-size:34px}.gov .ill{display:none}
@@ -105,7 +107,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weigh
 <main id="view"><div class="empty" style="padding:80px">…</div></main>
 <div class="md" id="md" onclick="if(event.target==this)cm()"><div class="mb" id="mb"></div></div><div class="toast" id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="core.js"></script><script src="data.js"></script><script src="site.js"></script><script src="student.js"></script><script src="training.js"></script><script src="trainer.js"></script><script src="admin.js"></script><script src="ai.js"></script>
+<script src="core.js"></script><script src="data.js"></script><script src="site.js"></script><script src="student.js"></script><script src="training.js"></script><script src="trainer.js"></script><script src="admin.js"></script><script src="ai.js"></script><script src="learn.js"></script>
 <script>
 addEventListener('keydown',e=>{if(e.key=='Escape')cm()});
 (async()=>{try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DB=null}if(!DB||!DB.users){DB=await seed();save()}route();cookieBar();idle()})();
