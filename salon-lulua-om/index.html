@@ -3,235 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نظام صالون لؤلؤة</title>
+<title>منظومة صالون لؤلؤة</title>
+<meta name="theme-color" content="#7d1f42">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f8,#170d12);--card:light-dark(#fff,#22141b);--ink:light-dark(#21131a,#f4e9ee);--mute:light-dark(#7a6570,#b49aa7);--line:light-dark(#eadde3,#3a2430);--rose:#a8325c;--rose2:light-dark(#f6dfe8,#4a1f31);--gold:light-dark(#9a6b12,#e2b85a);--ok:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#b45309,#f0a14a);--bad:light-dark(#b42335,#ff7b8a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}h3{font-size:18px}
-.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
-.rail{background:var(--rose);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{font:700 24px "Reem Kufi";margin:4px 8px 18px}.brand small{display:block;font:400 13px "IBM Plex Sans Arabic";opacity:.8}
-.rail a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;opacity:.88}
-.rail a:hover{background:#ffffff1f}.rail a.on{background:#fff;color:var(--rose);opacity:1;font-weight:700}
-.rail .sep{border-top:1px solid #ffffff40;margin:12px 6px}
-main{padding:clamp(16px,3vw,32px)}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:14px}.kpi .money{color:var(--gold)}
-label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
-input,select,textarea{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-button{font:500 15px "IBM Plex Sans Arabic",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--rose);color:#fff}
-button.ghost{background:transparent;color:var(--rose);border:1px solid var(--rose)}button.sm{min-height:36px;padding:6px 12px;font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row>*{flex:1 1 160px}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}th{color:var(--mute);font-weight:500;font-size:13px}
-td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap;background:var(--rose2)}
-.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
-.scroll{overflow-x:auto}
-.book{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px}
-.col h3{font-size:15px;padding:8px;background:var(--rose2);border-radius:10px;text-align:center}
-.slot{margin-top:6px;border-radius:10px;padding:8px 10px;font-size:13px;border:1px dashed var(--line);color:var(--mute);min-height:52px}
-.slot.busy{border:0;background:var(--rose);color:#fff}.slot.busy small{display:block;opacity:.85}
-.bars .b{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
-.bars i{display:block;height:14px;border-radius:7px;background:var(--rose)}.bars .v{text-align:end;font-variant-numeric:tabular-nums;color:var(--gold)}
-.hero{background:var(--rose);color:#fff;border-radius:20px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero p{opacity:.9;max-width:46ch}.hero svg{width:100%;height:auto;max-height:280px}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.svc{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;min-height:64px}
-.svc.on{border:2px solid var(--rose);background:var(--rose2)}.svc b{color:var(--gold);white-space:nowrap}
-.times{display:flex;flex-wrap:wrap;gap:8px}.times button{background:var(--card);color:var(--ink);border:1px solid var(--line)}.times button.on{background:var(--rose);color:#fff}.times button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.toast{position:fixed;inset-inline-start:50%;bottom:22px;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}.toast.show{opacity:1}
-.modal{position:fixed;inset:0;background:#0007;display:none;place-items:center;padding:16px;z-index:8}.modal.show{display:grid}.modal .card{width:min(560px,100%);max-height:90vh;overflow:auto}
-.lines td input{min-height:36px;padding:6px}.muted{color:var(--mute);font-size:13px}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.rail .brand{width:100%;margin:4px}.rail .sep{display:none}.rail a{padding:8px 10px;font-size:14px}.hero{grid-template-columns:1fr}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.bars .b{grid-template-columns:80px minmax(0,1fr) 76px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#5e1531,#a8325c 55%,#c2557b);color:#fff;font:16px/1.6 "IBM Plex Sans Arabic",sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.w{width:min(1040px,100%)}h1{font:700 clamp(32px,5vw,52px)/1.15 "Reem Kufi";margin:0;text-align:center}
+.sub{text-align:center;opacity:.9;margin:10px auto 34px;max-width:56ch}
+.lg{width:80px;height:80px;border-radius:50%;margin:0 auto 14px;background:radial-gradient(circle at 35% 30%,#fff,#f4d3df 45%,#d9a2b6);box-shadow:0 0 0 4px #ffffff40,0 0 0 6px #e2c27a}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+a.c{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#2a1820;background:#fff;border-radius:26px;padding:24px;transition:transform .2s,box-shadow .2s;min-height:250px}
+a.c:hover{transform:translateY(-6px);box-shadow:0 24px 50px #0004}
+a.c .i{width:58px;height:58px;border-radius:18px;background:#f7e4ec;display:grid;place-items:center;font-size:28px}
+a.c h2{font:700 24px "Reem Kufi";margin:0;color:#a8325c}a.c p{margin:0;color:#6d5862}a.c ul{margin:0;padding-inline-start:18px;color:#6d5862;font-size:14px}
+a.c span.go{margin-top:auto;font-weight:700;color:#a8325c}
+.tip{margin:26px auto 0;max-width:720px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:18px;padding:14px 18px;font-size:14px;text-align:center}
+.f{text-align:center;opacity:.7;font-size:13px;margin-top:20px}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="app">
-<nav class="rail" id="rail">
- <div class="brand">صالون لؤلؤة<small>نظام إدارة 6 فروع</small></div>
- <a href="#book" data-v="book">موقع الحجز للزبونات</a>
- <div class="sep"></div>
- <a href="#dash" data-v="dash">لوحة اليوم</a>
- <a href="#appts" data-v="appts">المواعيد</a>
- <a href="#pos" data-v="pos">فاتورة جديدة</a>
- <a href="#invoices" data-v="invoices">الفواتير والمبيعات</a>
- <a href="#payments" data-v="payments">المدفوعات والمصاريف</a>
- <a href="#staff" data-v="staff">الموظفات</a>
- <a href="#services" data-v="services">الخدمات والأسعار</a>
- <a href="#customers" data-v="customers">الزبونات</a>
- <a href="#branches" data-v="branches">الفروع</a>
- <a href="#reports" data-v="reports">التقارير</a>
-</nav>
-<main id="main"></main>
+<div class="w">
+ <div class="lg"></div>
+ <h1>منظومة صالون لؤلؤة</h1>
+ <p class="sub">نظام متكامل لـ 6 فروع: موقع حجز أونلاين للزبونات، تطبيق جوال للموظفات، ولوحة إدارة كاملة للفواتير والمبيعات والرواتب. كل الأجزاء مربوطة ببعض لحظياً.</p>
+ <div class="g">
+  <a class="c" href="book.html"><div class="i">🌸</div><h2>موقع الحجز للزبونات</h2><p>الزبونة تحجز من جوالها في دقيقة.</p><ul><li>اختيار الخدمات والفرع والخبيرة</li><li>أوقات متاحة حقيقية بدون تعارض</li><li>رقم حجز وتتبّع وإلغاء الموعد</li></ul><span class="go">افتحي الموقع ←</span></a>
+  <a class="c" href="staff.html"><div class="i">📱</div><h2>تطبيق الموظفات</h2><p>ينزل على الجوال كتطبيق (PWA).</p><ul><li>جدول اليوم والأسبوع</li><li>إشعار فوري لما ينحجز لها موعد</li><li>العمولة والمستحق والهدف الشهري</li></ul><span class="go">افتحي التطبيق ← <small>(الرمز 1234)</small></span></a>
+  <a class="c" href="admin.html"><div class="i">📊</div><h2>لوحة الإدارة</h2><p>إدارة الفروع الستة من مكان واحد.</p><ul><li>المواعيد والفواتير بالضريبة 5%</li><li>المدفوعات والمصاريف والرواتب</li><li>التقارير وأداء كل فرع</li></ul><span class="go">افتحي اللوحة ←</span></a>
+ </div>
+ <div class="tip">💡 للتجربة: افتحي <b>تطبيق الموظفات</b> و<b>لوحة الإدارة</b> في تبويبين، واحجزي موعد من <b>موقع الحجز</b>، وبيوصل الإشعار لهم فوراً.</div>
+ <p class="f">عيّنة عرض ببيانات تجريبية · تصميم وتطوير وهج</p>
 </div>
-<div class="modal" id="modal"><div class="card" id="mbox"></div></div>
-<div class="toast" id="toast"></div>
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const R=n=>(Math.round(n*1000)/1000).toFixed(3)+' ر.ع';
-const VAT=0.05;
-const today=new Date();const iso=d=>d.toISOString().slice(0,10);const TD=iso(today);
-const HOURS=['10:00','11:00','12:00','13:00','16:00','17:00','18:00','19:00','20:00','21:00'];
-let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const pick=a=>a[Math.floor(rnd()*a.length)];
-const DEF={
- branches:[{id:1,name:'الخوير',city:'مسقط',phone:'2400 1001'},{id:2,name:'السيب',city:'مسقط',phone:'2400 1002'},{id:3,name:'صحار',city:'شمال الباطنة',phone:'2600 1003'},{id:4,name:'نزوى',city:'الداخلية',phone:'2500 1004'},{id:5,name:'صلالة',city:'ظفار',phone:'2300 1005'},{id:6,name:'صور',city:'جنوب الشرقية',phone:'2550 1006'}],
- services:[
-  {id:1,cat:'الشعر',name:'قص وتسريح',price:8,min:45},{id:2,cat:'الشعر',name:'صبغة كاملة',price:25,min:120},{id:3,cat:'الشعر',name:'هايلايت',price:35,min:150},{id:4,cat:'الشعر',name:'بروتين / كيراتين',price:45,min:180},{id:5,cat:'الشعر',name:'سشوار',price:5,min:30},
-  {id:6,cat:'المكياج',name:'مكياج سهرة',price:20,min:60},{id:7,cat:'المكياج',name:'مكياج عروس',price:90,min:150},
-  {id:8,cat:'الأظافر',name:'مناكير وبديكير',price:10,min:60},{id:9,cat:'الأظافر',name:'جل أظافر',price:12,min:60},
-  {id:10,cat:'البشرة',name:'تنظيف بشرة',price:18,min:60},{id:11,cat:'البشرة',name:'حناء',price:6,min:45},{id:12,cat:'البشرة',name:'رسم حواجب وإزالة شعر',price:4,min:20}],
- staff:[],customers:[],appts:[],invoices:[],expenses:[],nextId:1000
-};
-const NAMES=['مريم','فاطمة','عائشة','نورة','هدى','سلمى','رقية','أمل','شيماء','زينب','ليلى','منى','سارة','هند','ريم','جميلة','خلود','أسماء'];
-const ROLES=['مصففة شعر','خبيرة مكياج','فنية أظافر','أخصائية بشرة'];
-function seedData(d){
- let sid=1;d.branches.forEach(b=>{for(let k=0;k<3;k++){d.staff.push({id:sid++,name:NAMES[(b.id*3+k)%NAMES.length]+' '+['البلوشي','الحارثي','الكندي','الشحي','المعمري','الرواحي'][ (b.id+k)%6],branch:b.id,role:ROLES[k%4],salary:[220,260,300][k],comm:[10,12,15][k],phone:'9'+(1000000+b.id*1111+k*37)})}});
- for(let i=0;i<40;i++)d.customers.push({id:i+1,name:pick(['أم','']) +NAMES[i%NAMES.length]+' '+pick(['السالمي','الهنائي','العبري','الوهيبي','الزدجالي','اليحمدي']),phone:'9'+(2100000+i*4513),branch:1+(i%6),visits:0});
- for(let day=-20;day<=2;day++){const dt=new Date(today);dt.setDate(dt.getDate()+day);const ds=iso(dt);
-  d.branches.forEach(b=>{const st=d.staff.filter(s=>s.branch===b.id);const n=day===0?5:Math.floor(rnd()*5)+2;const used=new Set();
-   for(let j=0;j<n;j++){const s=pick(st),h=pick(HOURS);if(used.has(s.id+h))continue;used.add(s.id+h);const sv=pick(d.services),c=pick(d.customers);
-    const a={id:d.nextId++,branch:b.id,staff:s.id,cust:c.id,svc:[sv.id],date:ds,time:h,status:day<0?'مكتمل':(day===0&&j<2?'مكتمل':'مؤكد'),src:pick(['الموقع','هاتف','حضور'])};d.appts.push(a);
-    if(a.status==='مكتمل'){const sub=sv.price;const tot=+(sub*(1+VAT)).toFixed(3);const paid=rnd()<.88?tot:+(tot/2).toFixed(3);
-     d.invoices.push({id:d.nextId++,no:'INV-'+(5000+d.invoices.length),branch:b.id,cust:c.id,staff:s.id,date:ds,lines:[{svc:sv.id,name:sv.name,price:sv.price,qty:1}],disc:0,sub,vat:+(sub*VAT).toFixed(3),total:tot,pays:[{date:ds,amt:paid,method:pick(['نقد','بطاقة','تحويل بنكي'])}]});c.visits++}}});}
- const EX=[['إيجار',[650,480,420,380,400,350]],['رواتب',null],['مستلزمات ومنتجات',[120,90,80,70,85,60]],['كهرباء وماء',[95,70,65,55,60,50]]];
- d.branches.forEach((b,i)=>EX.forEach(([t,v])=>{const amt=v?v[i]:d.staff.filter(s=>s.branch===b.id).reduce((a,s)=>a+s.salary,0);d.expenses.push({id:d.nextId++,branch:b.id,type:t,amt,date:iso(new Date(today.getFullYear(),today.getMonth(),1)),note:'شهر '+(today.getMonth()+1)})}));
- return d;
-}
-let D;try{D=JSON.parse(localStorage.getItem('salonDemo1'))}catch(e){}
-if(!D||!D.branches)D=seedData(structuredClone(DEF));
-const save=()=>{try{localStorage.setItem('salonDemo1',JSON.stringify(D))}catch(e){}};
-let BR=0;
-const bName=id=>D.branches.find(b=>b.id===id)?.name||'';const sName=id=>D.staff.find(s=>s.id===id)?.name||'';const cName=id=>D.customers.find(c=>c.id===id)?.name||'';const svName=id=>D.services.find(s=>s.id===id)?.name||'';
-const inBr=x=>!BR||x.branch===BR;
-const paidOf=i=>i.pays.reduce((a,p)=>a+p.amt,0);
-const invState=i=>{const p=paidOf(i);return p>=i.total-0.001?['مدفوعة','p-ok']:p>0?['مدفوعة جزئياً','p-warn']:['غير مدفوعة','p-bad']};
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
-function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('show')}
-function closeM(){$('#modal').classList.remove('show')}
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close!==undefined)closeM()});
-const brSel=(id='brSel',all=true,val=BR)=>`<select id="${id}">${all?`<option value="0">كل الفروع</option>`:''}${D.branches.map(b=>`<option value="${b.id}" ${b.id===val?'selected':''}>فرع ${esc(b.name)}</option>`).join('')}</select>`;
-const head=(t,sub)=>`<div class="top"><div><h1>${t}</h1>${sub?`<div class="muted">${sub}</div>`:''}</div><div style="width:220px">${brSel()}</div></div>`;
-const V={};
-V.dash=()=>{const ap=D.appts.filter(a=>a.date===TD&&inBr(a));const inv=D.invoices.filter(i=>i.date===TD&&inBr(i));const rev=inv.reduce((a,i)=>a+paidOf(i),0);
- const mo=TD.slice(0,7);const mInv=D.invoices.filter(i=>i.date.startsWith(mo)&&inBr(i));const mRev=mInv.reduce((a,i)=>a+i.total,0);const due=D.invoices.filter(inBr).reduce((a,i)=>a+Math.max(0,i.total-paidOf(i)),0);
- const b=BR||1;const st=D.staff.filter(s=>s.branch===b);
- const book=st.map(s=>`<div class="col"><h3>${esc(s.name.split(' ')[0])}<div class="muted">${esc(s.role)}</div></h3>${HOURS.map(h=>{const a=D.appts.find(x=>x.date===TD&&x.staff===s.id&&x.time===h);return a?`<div class="slot busy">${h} · ${esc(a.svc.map(svName).join('، '))}<small>${esc(cName(a.cust))} · ${a.status}</small></div>`:`<div class="slot">${h} · متاح</div>`}).join('')}</div>`).join('');
- return head('لوحة اليوم',new Date().toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long'}))+`
- <div class="grid g4"><div class="card kpi"><span>مواعيد اليوم</span><b>${ap.length}</b></div><div class="card kpi"><span>المحصّل اليوم</span><b class="money">${R(rev)}</b></div><div class="card kpi"><span>مبيعات الشهر</span><b class="money">${R(mRev)}</b></div><div class="card kpi"><span>مبالغ مستحقة على الزبونات</span><b class="p-bad">${R(due)}</b></div></div>
- <div class="card" style="margin-top:16px"><div class="top" style="margin-bottom:10px"><h2>دفتر مواعيد اليوم · فرع ${esc(bName(b))}</h2><button id="goPos">+ فاتورة جديدة</button></div><div class="book">${book}</div>${BR?'':'<div class="note">اختاري فرعاً من الأعلى لعرض دفتره. المعروض الآن: الخوير.</div>'}</div>`};
-V.appts=()=>{const f=window._af||{date:TD,st:''};const list=D.appts.filter(a=>inBr(a)&&(!f.date||a.date===f.date)&&(!f.st||a.status===f.st)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
- return head('المواعيد','حجوزات الموقع والهاتف والحضور')+`<div class="card"><div class="row"><div><label>التاريخ</label><input type="date" id="afD" value="${f.date}"></div><div><label>الحالة</label><select id="afS"><option value="">الكل</option>${['مؤكد','مكتمل','ملغي','لم تحضر'].map(s=>`<option ${s===f.st?'selected':''}>${s}</option>`).join('')}</select></div><div style="flex:0"><button id="newAp">+ موعد</button></div></div></div>
- <div class="card" style="margin-top:14px"><table class="stack"><thead><tr><th>الوقت</th><th>الزبونة</th><th>الخدمة</th><th>الموظفة</th><th>الفرع</th><th>المصدر</th><th>الحالة</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td>${a.date.slice(5)} · ${a.time}</td><td>${esc(cName(a.cust))}</td><td>${esc(a.svc.map(svName).join('، '))}</td><td>${esc(sName(a.staff))}</td><td>${esc(bName(a.branch))}</td><td>${a.src}</td><td><select data-ast="${a.id}" style="min-height:36px;padding:4px">${['مؤكد','مكتمل','ملغي','لم تحضر'].map(s=>`<option ${s===a.status?'selected':''}>${s}</option>`).join('')}</select></td><td>${a.status!=='ملغي'?`<button class="sm ghost" data-bill="${a.id}">فوترة</button>`:''}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">لا توجد مواعيد بهذا الفلتر.</td></tr>'}</tbody></table></div>`};
-let POS=null;
-const newPos=(fromAp)=>{const a=fromAp&&D.appts.find(x=>x.id===fromAp);POS={branch:a?a.branch:(BR||1),cust:a?a.cust:'',staff:a?a.staff:'',lines:a?a.svc.map(id=>{const s=D.services.find(x=>x.id===id);return{svc:id,name:s.name,price:s.price,qty:1}}):[],disc:0,pay:0,method:'نقد',ap:a?a.id:null};if(a)POS.pay=+(POS.lines.reduce((t,l)=>t+l.price*l.qty,0)*(1+VAT)).toFixed(3)};
-const posCalc=()=>{const sub=POS.lines.reduce((t,l)=>t+l.price*l.qty,0)-(+POS.disc||0);const vat=Math.max(0,sub)*VAT;return{sub:Math.max(0,sub),vat,total:Math.max(0,sub)+vat}};
-V.pos=()=>{if(!POS)newPos();const c=posCalc();const st=D.staff.filter(s=>s.branch===POS.branch);
- return `<div class="top"><h1>فاتورة جديدة</h1></div><div class="grid g2"><div class="card"><div class="row"><div><label>الفرع</label>${brSel('pBr',false,POS.branch)}</div><div><label>الموظفة</label><select id="pSt"><option value="">— اختاري —</option>${st.map(s=>`<option value="${s.id}" ${s.id==POS.staff?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div></div>
- <div class="row" style="margin-top:12px"><div><label>الزبونة</label><select id="pCu"><option value="">زبونة جديدة / بدون اسم</option>${D.customers.map(x=>`<option value="${x.id}" ${x.id==POS.cust?'selected':''}>${esc(x.name)} · ${x.phone}</option>`).join('')}</select></div></div>
- <h3 style="margin:18px 0 8px">أضيفي خدمة</h3><div class="menu">${D.services.map(s=>`<div class="svc" data-add="${s.id}" tabindex="0" role="button"><span>${esc(s.name)}<div class="muted">${s.cat} · ${s.min} د</div></span><b>${R(s.price)}</b></div>`).join('')}</div></div>
- <div class="card"><h2>البنود</h2><table class="lines"><thead><tr><th>الخدمة</th><th class="n">السعر</th><th class="n">الكمية</th><th></th></tr></thead><tbody>${POS.lines.map((l,i)=>`<tr><td>${esc(l.name)}</td><td class="n"><input type="number" step="0.5" value="${l.price}" data-lp="${i}" style="width:90px"></td><td class="n"><input type="number" min="1" value="${l.qty}" data-lq="${i}" style="width:64px"></td><td><button class="sm ghost" data-ldel="${i}" aria-label="حذف">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">اضغطي على خدمة لإضافتها.</td></tr>'}</tbody></table>
- <div class="row" style="margin-top:12px"><div><label>خصم (ر.ع)</label><input type="number" step="0.5" id="pDi" value="${POS.disc}"></div><div><label>طريقة الدفع</label><select id="pMe">${['نقد','بطاقة','تحويل بنكي','آجل'].map(m=>`<option ${m===POS.method?'selected':''}>${m}</option>`).join('')}</select></div><div><label>المبلغ المدفوع الآن</label><input type="number" step="0.001" id="pPa" value="${POS.pay}"></div></div>
- <table style="margin-top:14px"><tr><td>المجموع بعد الخصم</td><td class="n">${R(c.sub)}</td></tr><tr><td>ضريبة القيمة المضافة 5%</td><td class="n">${R(c.vat)}</td></tr><tr><th style="font-size:17px;color:var(--ink)">الإجمالي</th><th class="n" style="font-size:20px;color:var(--gold)">${R(c.total)}</th></tr><tr><td>المتبقي على الزبونة</td><td class="n p-bad">${R(Math.max(0,c.total-(+POS.pay||0)))}</td></tr></table>
- <div class="row" style="margin-top:14px"><button id="pFull" class="ghost">دفع كامل المبلغ</button><button id="pSave">حفظ الفاتورة</button></div></div></div>`};
-V.invoices=()=>{const q=(window._iq||'').trim();const list=D.invoices.filter(i=>inBr(i)&&(!q||(i.no+cName(i.cust)).includes(q))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,120);const tot=list.reduce((a,i)=>a+i.total,0),pd=list.reduce((a,i)=>a+paidOf(i),0);
- return head('الفواتير والمبيعات','آخر 120 فاتورة')+`<div class="grid g4"><div class="card kpi"><span>إجمالي المبيعات المعروضة</span><b class="money">${R(tot)}</b></div><div class="card kpi"><span>المحصّل</span><b class="p-ok">${R(pd)}</b></div><div class="card kpi"><span>المتبقي</span><b class="p-bad">${R(tot-pd)}</b></div></div>
- <div class="card" style="margin-top:14px"><div class="row"><div><label>بحث برقم الفاتورة أو اسم الزبونة</label><input id="iq" value="${esc(q)}" placeholder="مثال: INV-5010 أو مريم"></div></div><div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>الرقم</th><th>التاريخ</th><th>الزبونة</th><th>الفرع</th><th>الموظفة</th><th class="n">الإجمالي</th><th class="n">المدفوع</th><th>الحالة</th><th></th></tr></thead><tbody>${list.map(i=>{const s=invState(i);return`<tr><td>${i.no}</td><td>${i.date}</td><td>${esc(cName(i.cust)||'زبونة')}</td><td>${esc(bName(i.branch))}</td><td>${esc(sName(i.staff))}</td><td class="n">${R(i.total)}</td><td class="n">${R(paidOf(i))}</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td><button class="sm ghost" data-inv="${i.id}">عرض</button></td></tr>`}).join('')}</tbody></table></div></div>`};
-const invView=id=>{const i=D.invoices.find(x=>x.id===id);const s=invState(i);const rem=Math.max(0,i.total-paidOf(i));
- const txt=`صالون لؤلؤة – فرع ${bName(i.branch)}\nفاتورة ${i.no} · ${i.date}\nالزبونة: ${cName(i.cust)||'—'}\n`+i.lines.map(l=>`${l.name} × ${l.qty} = ${R(l.price*l.qty)}`).join('\n')+`\nالضريبة 5%: ${R(i.vat)}\nالإجمالي: ${R(i.total)}\nالمدفوع: ${R(paidOf(i))}`;
- modal(`<div class="top"><h2>فاتورة ${i.no}</h2><span class="pill ${s[1]}">${s[0]}</span></div><div class="muted">فرع ${esc(bName(i.branch))} · ${i.date} · ${esc(cName(i.cust)||'زبونة')} · الموظفة ${esc(sName(i.staff))}</div>
- <table style="margin-top:10px">${i.lines.map(l=>`<tr><td>${esc(l.name)} × ${l.qty}</td><td class="n">${R(l.price*l.qty)}</td></tr>`).join('')}${i.disc?`<tr><td>خصم</td><td class="n">-${R(i.disc)}</td></tr>`:''}<tr><td>الضريبة 5%</td><td class="n">${R(i.vat)}</td></tr><tr><th>الإجمالي</th><th class="n" style="color:var(--gold)">${R(i.total)}</th></tr></table>
- <h3 style="margin:14px 0 6px">الدفعات</h3><table>${i.pays.map(p=>`<tr><td>${p.date} · ${p.method}</td><td class="n">${R(p.amt)}</td></tr>`).join('')||'<tr><td class="muted">لا توجد دفعات</td></tr>'}</table>
- ${rem>0?`<div class="row" style="margin-top:12px"><div><label>دفعة جديدة</label><input type="number" step="0.001" id="npA" value="${rem.toFixed(3)}"></div><div><label>الطريقة</label><select id="npM"><option>نقد</option><option>بطاقة</option><option>تحويل بنكي</option></select></div><div style="flex:0"><button data-addpay="${i.id}">تسجيل</button></div></div>`:''}
- <div class="row" style="margin-top:14px"><button class="ghost" id="cpInv">نسخ الفاتورة نصاً</button><button data-close>إغلاق</button></div>`);
- $('#cpInv').onclick=()=>navigator.clipboard.writeText(txt).then(()=>toast('نُسخت الفاتورة'),()=>toast('النسخ غير متاح هنا'))};
-V.payments=()=>{const pays=[];D.invoices.filter(inBr).forEach(i=>i.pays.forEach(p=>pays.push({...p,no:i.no,branch:i.branch,cust:i.cust})));pays.sort((a,b)=>b.date.localeCompare(a.date));
- const ex=D.expenses.filter(inBr);const byM={};pays.forEach(p=>byM[p.method]=(byM[p.method]||0)+p.amt);const exT=ex.reduce((a,e)=>a+e.amt,0);
- return head('المدفوعات والمصاريف','المقبوضات من الزبونات والمصروفات على كل فرع')+`<div class="grid g4">${Object.entries(byM).map(([m,v])=>`<div class="card kpi"><span>مقبوض ${m}</span><b class="money">${R(v)}</b></div>`).join('')}<div class="card kpi"><span>المصاريف المسجلة</span><b class="p-bad">${R(exT)}</b></div></div>
- <div class="grid g2" style="margin-top:14px"><div class="card"><h2>آخر المقبوضات</h2><div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الفاتورة</th><th>الفرع</th><th>الطريقة</th><th class="n">المبلغ</th></tr></thead><tbody>${pays.slice(0,30).map(p=>`<tr><td>${p.date}</td><td>${p.no}</td><td>${esc(bName(p.branch))}</td><td>${p.method}</td><td class="n">${R(p.amt)}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="card"><h2>المصاريف</h2><div class="row" style="margin:10px 0"><div>${brSel('exB',false,BR||1)}</div><div><select id="exT"><option>إيجار</option><option>رواتب</option><option>مستلزمات ومنتجات</option><option>كهرباء وماء</option><option>صيانة</option><option>تسويق</option><option>أخرى</option></select></div><div><input type="number" step="0.5" id="exA" placeholder="المبلغ"></div><div style="flex:0"><button id="exAdd">إضافة</button></div></div>
- <table class="stack"><thead><tr><th>التاريخ</th><th>الفرع</th><th>البند</th><th class="n">المبلغ</th></tr></thead><tbody>${ex.slice().reverse().map(e=>`<tr><td>${e.date}</td><td>${esc(bName(e.branch))}</td><td>${esc(e.type)}</td><td class="n">${R(e.amt)}</td></tr>`).join('')}</tbody></table></div></div>`};
-V.staff=()=>{const mo=TD.slice(0,7);const list=D.staff.filter(inBr);
- return head('الموظفات','الراتب الأساسي + عمولة على مبيعات الشهر')+`<div class="card"><div class="row"><div><input id="sfN" placeholder="اسم الموظفة"></div><div>${brSel('sfB',false,BR||1)}</div><div><select id="sfR">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></div><div><input type="number" id="sfS" placeholder="الراتب ر.ع"></div><div><input type="number" id="sfC" placeholder="العمولة %"></div><div style="flex:0"><button id="sfAdd">إضافة</button></div></div></div>
- <div class="card" style="margin-top:14px"><div class="scroll"><table class="stack"><thead><tr><th>الاسم</th><th>الفرع</th><th>التخصص</th><th class="n">مبيعات الشهر</th><th class="n">العمولة</th><th class="n">الراتب</th><th class="n">المستحق</th></tr></thead><tbody>${list.map(s=>{const sales=D.invoices.filter(i=>i.staff===s.id&&i.date.startsWith(mo)).reduce((a,i)=>a+i.sub,0);const cm=sales*s.comm/100;return`<tr><td>${esc(s.name)}</td><td>${esc(bName(s.branch))}</td><td>${esc(s.role)}</td><td class="n">${R(sales)}</td><td class="n">${s.comm}% · ${R(cm)}</td><td class="n">${R(s.salary)}</td><td class="n" style="color:var(--gold)">${R(s.salary+cm)}</td></tr>`}).join('')}</tbody></table></div></div>`};
-V.services=()=>head('الخدمات والأسعار','الأسعار موحّدة لكل الفروع')+`<div class="card"><div class="row"><div><input id="svN" placeholder="اسم الخدمة"></div><div><select id="svC">${[...new Set(D.services.map(s=>s.cat))].map(c=>`<option>${c}</option>`).join('')}</select></div><div><input type="number" step="0.5" id="svP" placeholder="السعر ر.ع"></div><div><input type="number" id="svM" placeholder="المدة بالدقائق"></div><div style="flex:0"><button id="svAdd">إضافة</button></div></div></div>
- <div class="card" style="margin-top:14px"><table class="stack"><thead><tr><th>الخدمة</th><th>القسم</th><th class="n">المدة</th><th class="n">السعر</th><th></th></tr></thead><tbody>${D.services.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cat)}</td><td class="n">${s.min} د</td><td class="n"><input type="number" step="0.5" value="${s.price}" data-svp="${s.id}" style="width:100px;min-height:36px;padding:4px"></td><td><button class="sm ghost" data-svdel="${s.id}">حذف</button></td></tr>`).join('')}</tbody></table></div>`;
-V.customers=()=>{const q=(window._cq||'').trim();const list=D.customers.filter(c=>inBr(c)&&(!q||(c.name+c.phone).includes(q)));
- return head('الزبونات','سجل الزيارات والمبالغ المستحقة')+`<div class="card"><input id="cq" value="${esc(q)}" placeholder="ابحثي بالاسم أو الهاتف"></div><div class="card" style="margin-top:14px"><table class="stack"><thead><tr><th>الاسم</th><th>الهاتف</th><th>الفرع</th><th class="n">الزيارات</th><th class="n">المصروف</th><th class="n">المستحق</th></tr></thead><tbody>${list.map(c=>{const iv=D.invoices.filter(i=>i.cust===c.id);const sp=iv.reduce((a,i)=>a+paidOf(i),0),due=iv.reduce((a,i)=>a+Math.max(0,i.total-paidOf(i)),0);return`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(bName(c.branch))}</td><td class="n">${iv.length}</td><td class="n">${R(sp)}</td><td class="n ${due>0?'p-bad':''}">${R(due)}</td></tr>`}).join('')}</tbody></table></div>`};
-V.branches=()=>{const mo=TD.slice(0,7);return `<div class="top"><h1>الفروع الستة</h1></div><div class="grid g2">${D.branches.map(b=>{const rev=D.invoices.filter(i=>i.branch===b.id&&i.date.startsWith(mo)).reduce((a,i)=>a+i.total,0);const ex=D.expenses.filter(e=>e.branch===b.id).reduce((a,e)=>a+e.amt,0);return`<div class="card"><h2>فرع ${esc(b.name)}</h2><div class="muted">${esc(b.city)} · هاتف ${esc(b.phone)}</div><div class="grid g4" style="margin-top:12px"><div class="kpi"><span>الموظفات</span><b>${D.staff.filter(s=>s.branch===b.id).length}</b></div><div class="kpi"><span>مبيعات الشهر</span><b class="money">${R(rev)}</b></div><div class="kpi"><span>الصافي</span><b class="${rev-ex>=0?'p-ok':'p-bad'}">${R(rev-ex)}</b></div></div></div>`}).join('')}</div>`};
-V.reports=()=>{const mo=TD.slice(0,7);const inv=D.invoices.filter(i=>i.date.startsWith(mo));const byB=D.branches.map(b=>({n:b.name,v:inv.filter(i=>i.branch===b.id).reduce((a,i)=>a+i.total,0),e:D.expenses.filter(e=>e.branch===b.id).reduce((a,e)=>a+e.amt,0)}));const mx=Math.max(...byB.map(x=>x.v),1);
- const sv={};inv.filter(inBr).forEach(i=>i.lines.forEach(l=>sv[l.name]=(sv[l.name]||0)+l.price*l.qty));const top=Object.entries(sv).sort((a,b)=>b[1]-a[1]).slice(0,6);const ms=Math.max(...top.map(t=>t[1]),1);
- const tot=byB.reduce((a,x)=>a+x.v,0),exT=byB.reduce((a,x)=>a+x.e,0);const best=byB.slice().sort((a,b)=>b.v-a.v)[0];
- return head(`فرع ${esc(best.n)} الأعلى مبيعاً هذا الشهر`,'تقرير الشهر الحالي لكل الفروع')+`<div class="grid g4"><div class="card kpi"><span>إجمالي المبيعات</span><b class="money">${R(tot)}</b></div><div class="card kpi"><span>إجمالي المصاريف</span><b class="p-bad">${R(exT)}</b></div><div class="card kpi"><span>صافي الربح</span><b class="${tot-exT>=0?'p-ok':'p-bad'}">${R(tot-exT)}</b></div><div class="card kpi"><span>عدد الفواتير</span><b>${inv.length}</b></div></div>
- <div class="grid g2" style="margin-top:14px"><div class="card bars"><h2>المبيعات حسب الفرع</h2>${byB.map(x=>`<div class="b"><span>${esc(x.n)}</span><i style="width:${x.v/mx*100}%"></i><span class="v">${R(x.v)}</span></div>`).join('')}</div>
- <div class="card bars"><h2>الخدمات الأكثر دخلاً</h2>${top.map(([n,v])=>`<div class="b"><span>${esc(n)}</span><i style="width:${v/ms*100}%;background:var(--gold)"></i><span class="v">${R(v)}</span></div>`).join('')}</div></div>`};
-let BK={branch:5,svc:[],staff:'',date:TD,time:''};
-V.book=()=>{const st=D.staff.filter(s=>s.branch===BK.branch);const busy=t=>D.appts.some(a=>a.date===BK.date&&a.time===t&&a.branch===BK.branch&&a.status!=='ملغي'&&(BK.staff?a.staff==BK.staff:D.staff.filter(s=>s.branch===BK.branch).every(s=>D.appts.some(x=>x.date===BK.date&&x.time===t&&x.staff===s.id&&x.status!=='ملغي'))));
- const tot=BK.svc.reduce((a,id)=>a+D.services.find(s=>s.id===id).price,0);const cats=[...new Set(D.services.map(s=>s.cat))];
- return `<section class="hero"><div><h1 style="font-size:clamp(32px,5vw,52px)">صالون لؤلؤة</h1><p>احجزي موعدك في أي فرع من فروعنا الستة خلال دقيقة: اختاري الخدمة والموظفة والوقت، ويوصلك التأكيد.</p><div class="row" style="max-width:420px"><div>${brSel('bkB',false,BK.branch)}</div></div></div>
- <svg viewBox="0 0 320 240" aria-hidden="true"><defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#f6dfe8"/></linearGradient></defs><ellipse cx="160" cy="222" rx="120" ry="12" fill="#00000030"/><rect x="70" y="20" width="180" height="190" rx="90" fill="#ffffff22" stroke="#fff" stroke-width="5"/><rect x="88" y="38" width="144" height="154" rx="72" fill="url(#gm)" opacity=".35"/><path d="M112 150c10-60 86-60 96 0" fill="none" stroke="#fff" stroke-width="4"/><circle cx="160" cy="98" r="30" fill="#ffffff55"/><g fill="#e2b85a"><circle cx="230" cy="58" r="6"/><circle cx="244" cy="80" r="4"/><circle cx="92" cy="176" r="5"/></g><rect x="150" y="196" width="20" height="18" fill="#fff"/></svg></section>
- <div class="grid g2" style="margin-top:18px;align-items:start"><div class="card"><h2>١. اختاري الخدمات</h2>${cats.map(c=>`<h3 style="margin:14px 0 8px">${c}</h3><div class="menu">${D.services.filter(s=>s.cat===c).map(s=>`<div class="svc ${BK.svc.includes(s.id)?'on':''}" data-bks="${s.id}" tabindex="0" role="button"><span>${esc(s.name)}<div class="muted">${s.min} دقيقة</div></span><b>${R(s.price)}</b></div>`).join('')}</div>`).join('')}</div>
- <div class="card" style="position:sticky;top:16px"><h2>٢. الموعد</h2><div class="row" style="margin-top:10px"><div><label>الموظفة</label><select id="bkS"><option value="">أي موظفة متاحة</option>${st.map(s=>`<option value="${s.id}" ${s.id==BK.staff?'selected':''}>${esc(s.name.split(' ')[0])} · ${esc(s.role)}</option>`).join('')}</select></div><div><label>اليوم</label><input type="date" id="bkD" min="${TD}" value="${BK.date}"></div></div>
- <label style="margin-top:12px">الوقت</label><div class="times">${HOURS.map(h=>`<button data-bkt="${h}" class="${BK.time===h?'on':''}" ${busy(h)?'disabled':''}>${h}</button>`).join('')}</div>
- <h2 style="margin-top:18px">٣. بياناتك</h2><form id="bkF"><div class="row" style="margin-top:8px"><div><label for="bkN">الاسم</label><input id="bkN" required></div><div><label for="bkP">رقم الهاتف</label><input id="bkP" inputmode="tel" required pattern="[0-9 ]{8,12}"></div></div>
- <table style="margin-top:12px"><tr><td>الخدمات</td><td class="n">${BK.svc.length}</td></tr><tr><th>التقدير (شامل الضريبة)</th><th class="n" style="color:var(--gold)">${R(tot*(1+VAT))}</th></tr></table>
- <button style="width:100%;margin-top:12px" type="submit">تأكيد الحجز</button></form><div class="note">الدفع في الصالون. أسماء الموظفات والأسعار هنا بيانات تجريبية للعينة.</div></div></div>`};
-function render(){const v=(location.hash.slice(1)||'dash');const f=V[v]?v:'dash';$('#main').innerHTML=V[f]();document.querySelectorAll('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.v===f));window.scrollTo(0,0)}
-function re(){const y=window.scrollY;$('#main').innerHTML=V[(location.hash.slice(1)||'dash')in V?(location.hash.slice(1)||'dash'):'dash']();window.scrollTo(0,y)}
-window.addEventListener('hashchange',render);
-document.addEventListener('change',e=>{const t=e.target,id=t.id;
- if(id==='brSel'){BR=+t.value;re()}
- else if(id==='afD'||id==='afS'){window._af={date:$('#afD').value,st:$('#afS').value};re()}
- else if(t.dataset.ast){D.appts.find(a=>a.id==t.dataset.ast).status=t.value;save();toast('تم تحديث الحالة')}
- else if(id==='pBr'){POS.branch=+t.value;POS.staff='';re()}else if(id==='pSt')POS.staff=+t.value||'';else if(id==='pCu')POS.cust=+t.value||'';
- else if(id==='pDi'){POS.disc=+t.value||0;re()}else if(id==='pMe')POS.method=t.value;else if(id==='pPa')POS.pay=+t.value||0;
- else if(t.dataset.lp!==undefined){POS.lines[t.dataset.lp].price=+t.value||0;re()}else if(t.dataset.lq!==undefined){POS.lines[t.dataset.lq].qty=Math.max(1,+t.value||1);re()}
- else if(t.dataset.svp){D.services.find(s=>s.id==t.dataset.svp).price=+t.value||0;save();toast('تم تعديل السعر')}
- else if(id==='bkB'){BK.branch=+t.value;BK.staff='';BK.time='';re()}else if(id==='bkS'){BK.staff=+t.value||'';BK.time='';re()}else if(id==='bkD'){BK.date=t.value;BK.time='';re()}
-});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='iq'||t.id==='cq'){window['_'+t.id]=t.value;clearTimeout(t._h);t._h=setTimeout(()=>{re();const n=$('#'+t.id);n.focus();n.setSelectionRange(n.value.length,n.value.length)},300)}});
-const act=e=>{const t=e.target.closest('[data-add],[data-ldel],[data-bill],[data-inv],[data-addpay],[data-svdel],[data-bks],[data-bkt],button');if(!t)return;const d=t.dataset;
- if(d.add){const s=D.services.find(x=>x.id==d.add);POS.lines.push({svc:s.id,name:s.name,price:s.price,qty:1});re()}
- else if(d.ldel!==undefined){POS.lines.splice(+d.ldel,1);re()}
- else if(d.bill){newPos(+d.bill);location.hash='pos'}
- else if(d.inv)invView(+d.inv)
- else if(d.addpay){const i=D.invoices.find(x=>x.id==d.addpay);const a=+$('#npA').value;if(a>0){i.pays.push({date:TD,amt:a,method:$('#npM').value});save();invView(i.id);re();toast('سُجّلت الدفعة')}}
- else if(d.svdel){if(t.dataset.sure){D.services=D.services.filter(s=>s.id!=d.svdel);save();re();toast('حُذفت الخدمة')}else{t.dataset.sure=1;t.textContent='تأكيد الحذف؟'}}
- else if(d.bks){const id=+d.bks;BK.svc=BK.svc.includes(id)?BK.svc.filter(x=>x!==id):[...BK.svc,id];re()}
- else if(d.bkt){BK.time=d.bkt;re()}
- else switch(t.id){
-  case'goPos':POS=null;location.hash='pos';break;
-  case'newAp':location.hash='book';break;
-  case'pFull':POS.pay=+posCalc().total.toFixed(3);re();break;
-  case'pSave':{if(!POS.lines.length){toast('أضيفي خدمة واحدة على الأقل');break}if(!POS.staff){toast('اختاري الموظفة');break}const c=posCalc();const pay=Math.min(+POS.pay||0,c.total);
-   const inv={id:D.nextId++,no:'INV-'+(5000+D.invoices.length),branch:POS.branch,cust:+POS.cust||0,staff:+POS.staff,date:TD,lines:POS.lines,disc:+POS.disc||0,sub:+c.sub.toFixed(3),vat:+c.vat.toFixed(3),total:+c.total.toFixed(3),pays:pay>0&&POS.method!=='آجل'?[{date:TD,amt:pay,method:POS.method}]:[]};
-   D.invoices.push(inv);if(POS.ap){const a=D.appts.find(x=>x.id===POS.ap);if(a)a.status='مكتمل'}save();POS=null;location.hash='invoices';setTimeout(()=>invView(inv.id),60);toast('حُفظت الفاتورة '+inv.no);break}
-  case'exAdd':{const a=+$('#exA').value;if(a>0){D.expenses.push({id:D.nextId++,branch:+$('#exB').value,type:$('#exT').value,amt:a,date:TD,note:''});save();re();toast('أُضيف المصروف')}break}
-  case'sfAdd':{const n=$('#sfN').value.trim();if(n){D.staff.push({id:D.nextId++,name:n,branch:+$('#sfB').value,role:$('#sfR').value,salary:+$('#sfS').value||0,comm:+$('#sfC').value||0,phone:''});save();re();toast('أُضيفت الموظفة')}break}
-  case'svAdd':{const n=$('#svN').value.trim(),p=+$('#svP').value;if(n&&p){D.services.push({id:D.nextId++,cat:$('#svC').value,name:n,price:p,min:+$('#svM').value||30});save();re();toast('أُضيفت الخدمة')}break}
- }};
-document.addEventListener('click',act);
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();act(e)}if(e.key==='Escape')closeM()});
-document.addEventListener('submit',e=>{if(e.target.id!=='bkF')return;e.preventDefault();if(!BK.svc.length){toast('اختاري خدمة');return}if(!BK.time){toast('اختاري الوقت');return}
- const name=$('#bkN').value.trim(),phone=$('#bkP').value.trim();let c=D.customers.find(x=>x.phone===phone);if(!c){c={id:D.nextId++,name,phone,branch:BK.branch,visits:0};D.customers.push(c)}
- let sid=BK.staff;if(!sid){const free=D.staff.filter(s=>s.branch===BK.branch&&!D.appts.some(a=>a.date===BK.date&&a.time===BK.time&&a.staff===s.id&&a.status!=='ملغي'));sid=free[0]?.id}
- D.appts.push({id:D.nextId++,branch:BK.branch,staff:sid,cust:c.id,svc:BK.svc,date:BK.date,time:BK.time,status:'مؤكد',src:'الموقع'});save();
- modal(`<h2>تم تأكيد حجزك</h2><p>${esc(name)}، موعدك في فرع ${esc(bName(BK.branch))} يوم ${BK.date} الساعة ${BK.time} مع ${esc(sName(sid).split(' ')[0])}.</p><p class="muted">الحجز ظهر الآن في صفحة المواعيد ودفتر اليوم عند الإدارة.</p><button data-close>تمام</button>`);BK={...BK,svc:[],time:''};re()});
-render();
-}
-</script>
 </body>
 </html>

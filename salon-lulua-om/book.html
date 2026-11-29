@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صالون لؤلؤة | احجزي موعدك</title>
+<meta name="theme-color" content="#a8325c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#a8325c;--rose-d:#7d1f42;--blush:#f7e4ec;--pearl:#fdf9fa;--ink:#2a1820;--mute:#8a7380;--gold:#b88a2e;--line:#efdfe6;--ok:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pearl);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:500 16px "IBM Plex Sans Arabic",sans-serif;border:0;border-radius:14px;min-height:48px;padding:12px 20px;cursor:pointer;background:var(--rose);color:#fff;transition:transform .15s,background .2s}
+button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--rose);border:1.5px solid var(--rose)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);min-height:50px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:rgba(253,249,250,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Reem Kufi";color:var(--rose);text-decoration:none}
+.logo i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f4d3df 45%,#d9a2b6);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--gold)}
+.nav nav{display:flex;gap:6px}.nav nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-size:15px;color:var(--mute)}.nav nav a:hover{background:var(--blush);color:var(--rose)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#7d1f42,#a8325c 55%,#c2557b);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:clamp(40px,7vw,90px) 0}
+.hero h1{font-size:clamp(36px,6vw,64px)}.hero p{font-size:clamp(17px,2vw,20px);opacity:.92;max-width:44ch;margin:16px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}.hero .cta button{background:#fff;color:var(--rose);font-weight:700}.hero .cta button.ghost{background:transparent;color:#fff;border-color:#ffffff99}
+.hero .stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}.hero .stats b{display:block;font:700 28px "Reem Kufi"}.hero .stats span{font-size:14px;opacity:.85}
+.pearl{position:relative;aspect-ratio:1;max-width:400px;justify-self:center;width:100%}
+.pearl .orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#fbe9ef 22%,#e9b8c9 55%,#b9607f 100%);box-shadow:inset -18px -24px 50px #7d1f4255,0 30px 60px #0003;animation:float 6s ease-in-out infinite}
+.pearl .o1{inset:12%}.pearl .o2{width:22%;height:22%;top:2%;left:6%;animation-delay:-2s}.pearl .o3{width:14%;height:14%;bottom:6%;right:4%;animation-delay:-4s}
+.pearl .ring{position:absolute;inset:4%;border:2px dashed #ffffff55;border-radius:50%;animation:spin 40s linear infinite}
+@keyframes float{50%{transform:translateY(-14px)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pearl .orb,.pearl .ring{animation:none}}
+/* sections */
+section{padding:clamp(44px,7vw,80px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px;flex-wrap:wrap}.sh h2{font-size:clamp(26px,4vw,38px)}.sh p{margin:6px 0 0;color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--line);min-height:42px;padding:8px 16px}.tabs button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.svc{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;display:flex;flex-direction:column;gap:6px;min-height:130px}
+.svc:hover{transform:translateY(-3px);box-shadow:0 14px 30px #a8325c14}
+.svc.on{border-color:var(--rose);background:var(--blush)}
+.svc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--blush);font-size:22px}
+.svc.on .ic{background:#fff}
+.svc b{font-size:17px}.svc .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:auto}.svc .meta strong{color:var(--gold);font-size:16px}
+.svc .chk{position:absolute;top:14px;left:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff}
+.svc.on .chk{background:var(--rose);border-color:var(--rose)}
+/* booking panel */
+.book{display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:start}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.steps{display:flex;gap:8px;margin-bottom:20px}.steps span{flex:1;height:6px;border-radius:6px;background:var(--line)}.steps span.on{background:var(--rose)}
+.brs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.br{border:1.5px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:center}.br.on{border-color:var(--rose);background:var(--blush)}.br small{display:block;color:var(--mute)}
+.staffs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.st{flex:0 0 112px;text-align:center;cursor:pointer;padding:10px 6px;border-radius:16px;border:1.5px solid transparent}.st.on{border-color:var(--rose);background:var(--blush)}
+.av{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font:700 22px "Reem Kufi";color:#fff;background:linear-gradient(135deg,var(--rose),#d87a9b)}
+.st small{display:block;color:var(--mute);font-size:12px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{flex:0 0 70px;text-align:center;border:1.5px solid var(--line);border-radius:16px;padding:10px 4px;cursor:pointer}.day.on{background:var(--rose);color:#fff;border-color:var(--rose)}.day b{display:block;font-size:22px}.day small{font-size:12px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}.times button{background:#fff;color:var(--ink);border:1.5px solid var(--line);min-height:44px;padding:6px}.times button.on{background:var(--rose);color:#fff;border-color:var(--rose)}.times button:disabled{text-decoration:line-through}
+.blk{margin-top:22px}.blk h3{font-size:18px;margin-bottom:10px}
+.sum{position:sticky;top:86px}.sum h3{margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.row span{color:var(--mute)}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.tot b{font:700 26px "Reem Kufi";color:var(--rose)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* gallery / reviews */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gal div{aspect-ratio:3/4;border-radius:20px;background:var(--g);display:flex;align-items:end;padding:14px;color:#fff;font:700 18px "Reem Kufi";box-shadow:inset 0 -60px 60px -20px #0006}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}.rev{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px}.rev .s{color:var(--gold);letter-spacing:2px}.rev p{margin:8px 0}.rev small{color:var(--mute)}
+footer{background:#2a1820;color:#f3e6ea;padding:40px 0 90px}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}footer h3{color:#fff;margin-bottom:8px}footer p{margin:4px 0;opacity:.8}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:12px}
+.bar b{color:var(--rose);font:700 20px "Reem Kufi"}
+.modal{position:fixed;inset:0;background:#2a182099;display:none;place-items:center;padding:16px;z-index:9}.modal.show{display:grid}
+.modal .card{width:min(460px,100%);text-align:center;animation:pop .35s ease}@keyframes pop{from{transform:scale(.9);opacity:0}}
+.code{display:inline-block;font:700 30px "Reem Kufi";letter-spacing:4px;color:var(--rose);background:var(--blush);padding:8px 18px;border-radius:14px;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}.toast.show{opacity:1}
+.mine .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:16px;margin-top:10px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--blush);color:var(--rose)}
+@media(max-width:900px){.hero .wrap,.book{grid-template-columns:1fr}.pearl{max-width:260px;order:-1}.sum{position:static}.gal{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.bar{display:flex}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top"><i></i>صالون لؤلؤة</a>
+ <nav><a href="#services">الخدمات</a><a href="#book">احجزي</a><a href="#mine">حجوزاتي</a><a href="#branches">فروعنا</a></nav>
+ <button onclick="go('book')" style="min-height:42px;padding:8px 18px">احجزي الآن</button>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+ <div>
+  <h1>جمالك يستاهل<br>لمسة لؤلؤة</h1>
+  <p>احجزي موعدك أونلاين في دقيقة من أي فرع من فروعنا الستة في السلطنة، اختاري خدمتك وخبيرتك والوقت اللي يناسبك.</p>
+  <div class="cta"><button onclick="go('services')">تصفّحي الخدمات</button><button class="ghost" onclick="go('mine')">تتبّعي حجزك</button></div>
+  <div class="stats"><div><b>6</b><span>فروع</span></div><div><b>+18</b><span>خبيرة</span></div><div><b>4.9★</b><span>تقييم الزبونات</span></div></div>
+ </div>
+ <div class="pearl" aria-hidden="true"><div class="ring"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <div class="sh"><div><h2>١. اختاري خدماتك</h2><p>تقدرين تختارين أكثر من خدمة بنفس الموعد</p></div></div>
+ <div class="tabs" id="cats"></div>
+ <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section id="book" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+ <div class="sh"><div><h2>٢. حددي موعدك</h2><p>الأوقات المعروضة متاحة فعلياً حسب جدول الخبيرات</p></div></div>
+ <div class="book">
+  <div class="card">
+   <div class="steps"><span id="s1"></span><span id="s2"></span><span id="s3"></span><span id="s4"></span></div>
+   <h3 style="font-size:18px;margin-bottom:10px">الفرع</h3><div class="brs" id="brs"></div>
+   <div class="blk"><h3>الخبيرة</h3><div class="staffs" id="staffs"></div></div>
+   <div class="blk"><h3>اليوم</h3><div class="days" id="days"></div></div>
+   <div class="blk"><h3>الوقت</h3><div class="times" id="times"></div></div>
+   <form class="blk" id="form"><h3>بياناتك</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+     <div><label for="nm">الاسم</label><input id="nm" required autocomplete="name"></div>
+     <div><label for="ph">رقم الجوال</label><input id="ph" required inputmode="tel" pattern="[0-9 +]{8,14}" autocomplete="tel" placeholder="9XXXXXXX"></div>
+    </div>
+    <div style="margin-top:12px"><label for="nt">ملاحظة (اختياري)</label><input id="nt" placeholder="مثلاً: شعر طويل، حساسية من منتج معين"></div>
+    <button type="submit" id="go" style="width:100%;margin-top:16px">تأكيد الحجز</button>
+   </form>
+  </div>
+  <aside class="card sum"><h3>ملخص حجزك</h3><div id="sum"></div>
+   <div class="tot"><span>الإجمالي شامل الضريبة</span><b id="tot">0.000</b></div>
+   <div class="note">الدفع في الصالون (نقد أو بطاقة). تقدرين تلغين أو تعدلين قبل الموعد بساعتين.</div>
+  </aside>
+ </div>
+</div></section>
+
+<section id="mine"><div class="wrap">
+ <div class="sh"><div><h2>حجوزاتي</h2><p>اكتبي رقم جوالك عشان تشوفين مواعيدك</p></div></div>
+ <div class="card mine"><div style="display:flex;gap:10px"><input id="q" inputmode="tel" placeholder="رقم الجوال"><button onclick="mine()" style="flex:0 0 auto">عرض</button></div><div id="mlist"></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><h2>من أعمالنا</h2></div></div>
+ <div class="gal"><div style="--g:linear-gradient(160deg,#c98aa3,#7d1f42)">تسريحات العرايس</div><div style="--g:linear-gradient(160deg,#e3b67a,#8a5a1c)">صبغات وهايلايت</div><div style="--g:linear-gradient(160deg,#d8a7b9,#a8325c)">مكياج سهرة</div><div style="--g:linear-gradient(160deg,#b9c7c0,#4d6b5f)">عناية بالبشرة</div></div>
+ <div class="sh" style="margin-top:40px"><div><h2>آراء زبوناتنا</h2></div></div>
+ <div class="revs">
+  <div class="rev"><div class="s">★★★★★</div><p>الحجز أونلاين سهل جداً، وصلت وكانت الخبيرة جاهزة على الوقت بالضبط.</p><small>زبونة · فرع الخوير (نص تجريبي)</small></div>
+  <div class="rev"><div class="s">★★★★★</div><p>مكياج العروس كان يجنن، والتعامل راقي.</p><small>زبونة · فرع صحار (نص تجريبي)</small></div>
+  <div class="rev"><div class="s">★★★★☆</div><p>اخترت الخبيرة اللي أحبها من الموقع وارتحت.</p><small>زبونة · فرع صلالة (نص تجريبي)</small></div>
+ </div>
+</div></section>
+
+<footer id="branches"><div class="wrap" id="foot"></div></footer>
+<div class="bar"><div><small style="color:var(--mute)">الإجمالي</small><br><b id="btot">0.000 ر.ع</b></div><button onclick="go('book')">متابعة الحجز</button></div>
+<div class="modal" id="modal"><div class="card" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const L=LU,$=s=>document.querySelector(s),esc=L.esc,R=L.R;
+const ICON={'الشعر':'💇‍♀️','المكياج':'💄','الأظافر':'💅','البشرة':'🌸'};
+let S={cat:'الكل',svc:[],branch:1,staff:0,date:L.TD,time:''};
+const D=()=>L.D;
+const go=id=>document.getElementById(id).scrollIntoView();window.go=go;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+const busy=(sid,date,time)=>D().appts.some(a=>a.staff===sid&&a.date===date&&a.time===time&&a.status!=='ملغي');
+function freeStaff(time){return D().staff.filter(s=>s.branch===S.branch&&!busy(s.id,S.date,time))}
+function cats(){const c=['الكل',...new Set(D().services.map(s=>s.cat))];$('#cats').innerHTML=c.map(x=>`<button class="${x===S.cat?'on':''}" data-cat="${esc(x)}">${ICON[x]||'✨'} ${esc(x)}</button>`).join('')}
+function svcs(){$('#svcs').innerHTML=D().services.filter(s=>S.cat==='الكل'||s.cat===S.cat).map(s=>`<div class="svc ${S.svc.includes(s.id)?'on':''}" data-svc="${s.id}" role="button" tabindex="0" aria-pressed="${S.svc.includes(s.id)}"><span class="chk">✓</span><span class="ic">${ICON[s.cat]||'✨'}</span><b>${esc(s.name)}</b><div class="meta"><span>⏱ ${s.min} دقيقة</span><strong>${R(s.price)}</strong></div></div>`).join('')}
+function brs(){$('#brs').innerHTML=D().branches.map(b=>`<div class="br ${b.id===S.branch?'on':''}" data-br="${b.id}" role="button" tabindex="0"><b>${esc(b.name)}</b><small>${esc(b.city)}</small></div>`).join('')}
+function staffs(){const st=D().staff.filter(s=>s.branch===S.branch);$('#staffs').innerHTML=`<div class="st ${!S.staff?'on':''}" data-st="0" role="button" tabindex="0"><div class="av" style="background:linear-gradient(135deg,#b88a2e,#e2c27a)">✦</div><b>أي خبيرة</b><small>الأقرب وقتاً</small></div>`+st.map(s=>`<div class="st ${S.staff===s.id?'on':''}" data-st="${s.id}" role="button" tabindex="0"><div class="av">${esc(s.name[0])}</div><b>${esc(s.name.split(' ')[0])}</b><small>${esc(s.role)}</small></div>`).join('')}
+function days(){const out=[];for(let i=0;i<10;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=L.iso(d);out.push(`<div class="day ${ds===S.date?'on':''}" data-day="${ds}" role="button" tabindex="0"><small>${i===0?'اليوم':d.toLocaleDateString('ar-OM',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('ar-OM',{month:'short'})}</small></div>`)}$('#days').innerHTML=out.join('')}
+function times(){const now=new Date();$('#times').innerHTML=L.HOURS.map(h=>{const past=S.date===L.TD&&+h.slice(0,2)<=now.getHours();const full=S.staff?busy(S.staff,S.date,h):freeStaff(h).length===0;return`<button type="button" data-tm="${h}" class="${S.time===h?'on':''}" ${past||full?'disabled':''}>${h}</button>`}).join('')}
+function summary(){const sv=S.svc.map(L.svc);const sub=sv.reduce((a,s)=>a+s.price,0);const tot=sub*(1+L.VAT);const mins=sv.reduce((a,s)=>a+s.min,0);
+ $('#sum').innerHTML=(sv.length?sv.map(s=>`<div class="row"><span>${esc(s.name)}</span><b>${R(s.price)}</b></div>`).join(''):'<p class="note">ما اخترتي خدمة لسا.</p>')+
+ `<div class="row"><span>الفرع</span><b>${esc(L.bName(S.branch))}</b></div><div class="row"><span>الخبيرة</span><b>${S.staff?esc(L.sName(S.staff).split(' ')[0]):'أي خبيرة'}</b></div><div class="row"><span>الموعد</span><b>${S.date}${S.time?' · '+S.time:''}</b></div><div class="row"><span>المدة</span><b>${mins} دقيقة</b></div>`;
+ $('#tot').textContent=R(tot);$('#btot').textContent=R(tot);
+ [S.svc.length,1,S.date,S.time].forEach((v,i)=>$('#s'+(i+1)).classList.toggle('on',!!v));
+}
+function foot(){$('#foot').innerHTML=`<div><h3>صالون لؤلؤة</h3><p>عيّنة نظام حجز أونلاين من تصميم وهج</p><p>بيانات تجريبية للعرض</p></div>`+D().branches.map(b=>`<div><h3>فرع ${esc(b.name)}</h3><p>${esc(b.city)}</p><p>☎ ${esc(b.phone)}</p><p>10 صباحاً – 10 مساءً</p></div>`).join('')}
+function all(){cats();svcs();brs();staffs();days();times();summary()}
+function mine(){const q=$('#q').value.trim();if(!q){toast('اكتبي رقم الجوال');return}L.reload();const c=D().customers.find(x=>x.phone===q);
+ const list=c?D().appts.filter(a=>a.cust===c.id&&a.date>=L.TD).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)):[];
+ $('#mlist').innerHTML=list.length?list.map(a=>`<div class="item"><div><b>${a.date} · ${a.time}</b><br><small>${esc(a.svc.map(id=>L.svc(id)?.name).join('، '))} · فرع ${esc(L.bName(a.branch))} · ${esc(L.sName(a.staff).split(' ')[0])}</small></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">${a.status}</span>${a.status==='مؤكد'?`<button class="ghost" style="min-height:38px;padding:6px 12px" data-cancel="${a.id}">إلغاء</button>`:''}</div></div>`).join(''):'<p class="note" style="margin-top:12px">ما لقينا مواعيد قادمة لهذا الرقم.</p>'}
+window.mine=mine;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cat],[data-svc],[data-br],[data-st],[data-day],[data-tm],[data-cancel]');if(!t)return;const d=t.dataset;
+ if(d.cat){S.cat=d.cat;cats();svcs()}
+ else if(d.svc){const id=+d.svc;S.svc=S.svc.includes(id)?S.svc.filter(x=>x!==id):[...S.svc,id];svcs();summary()}
+ else if(d.br){S.branch=+d.br;S.staff=0;S.time='';brs();staffs();times();summary()}
+ else if(d.st!==undefined){S.staff=+d.st;S.time='';staffs();times();summary()}
+ else if(d.day){S.date=d.day;S.time='';days();times();summary()}
+ else if(d.tm){S.time=d.tm;times();summary()}
+ else if(d.cancel){L.reload();const a=D().appts.find(x=>x.id==d.cancel);if(a){a.status='ملغي';L.save();L.ping('status','زبونة ألغت موعد '+a.time);mine();toast('تم إلغاء الموعد')}}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ if(!S.svc.length){toast('اختاري خدمة على الأقل');go('services');return}
+ if(!S.time){toast('اختاري الوقت');return}
+ L.reload();const name=$('#nm').value.trim(),phone=$('#ph').value.trim();
+ let c=D().customers.find(x=>x.phone===phone);if(!c){c={id:D().nextId++,name,phone,branch:S.branch,visits:0};D().customers.push(c)}
+ let sid=S.staff||freeStaff(S.time)[0]?.id;if(!sid||busy(sid,S.date,S.time)){toast('الوقت انحجز للتو، اختاري وقت ثاني');times();return}
+ const a={id:D().nextId++,branch:S.branch,staff:sid,cust:c.id,svc:[...S.svc],date:S.date,time:S.time,status:'مؤكد',src:'الموقع',note:$('#nt').value.trim()};
+ D().appts.push(a);L.save();L.ping('booking',`${name} · ${S.time} · فرع ${L.bName(S.branch)}`);
+ const code='LU'+String(a.id).slice(-4);
+ $('#mbox').innerHTML=`<div style="font-size:46px">✨</div><h2>تم تأكيد حجزك</h2><p>${esc(name)}، موعدك يوم <b>${S.date}</b> الساعة <b>${S.time}</b><br>مع ${esc(L.sName(sid).split(' ')[0])} في فرع ${esc(L.bName(S.branch))}</p><div class="code">${code}</div><p class="note">احتفظي برقم الحجز. وصل إشعار للخبيرة على تطبيق الموظفات.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button onclick="document.getElementById('modal').classList.remove('show')">تمام</button><button class="ghost" onclick="document.getElementById('q').value='${esc(phone)}';document.getElementById('modal').classList.remove('show');mine();go('mine')">حجوزاتي</button></div>`;
+ $('#modal').classList.add('show');S.svc=[];S.time='';all();
+});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
+window.addEventListener('storage',e=>{if(e.key==='salonDemo1'){L.reload();times()}});
+all();foot();
+}
+</script>
+</body>
+</html>

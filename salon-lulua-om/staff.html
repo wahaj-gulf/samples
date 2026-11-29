@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لؤلؤة | تطبيق الموظفات</title>
+<meta name="theme-color" content="#7d1f42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لؤلؤة للموظفات">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#a8325c;--rose-d:#7d1f42;--blush:#f7e4ec;--bg:#f6f0f2;--ink:#2a1820;--mute:#8a7380;--gold:#b88a2e;--line:#ecdde3;--ok:#1f7a4d;--warn:#b45309;--bad:#b42335}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#e9dfe3;color:var(--ink);font:15px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Reem Kufi",sans-serif;margin:0;line-height:1.2}
+button{font:500 15px "IBM Plex Sans Arabic",sans-serif;border:0;border-radius:14px;min-height:46px;padding:10px 16px;cursor:pointer;background:var(--rose);color:#fff}
+button.ghost{background:#fff;color:var(--rose);border:1.5px solid var(--line)}button.sm{min-height:38px;padding:6px 12px;font-size:14px}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;min-height:50px;color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+.app{max-width:440px;min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 60px #7d1f4222}
+.top{background:linear-gradient(150deg,var(--rose-d),var(--rose));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 26px;border-radius:0 0 28px 28px}
+.top .r{display:flex;justify-content:space-between;align-items:center}
+.top small{opacity:.85}.top h1{font-size:24px;margin-top:4px}
+.bell{position:relative;width:44px;height:44px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;font-size:20px;cursor:pointer}
+.bell i{position:absolute;top:6px;left:6px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);font:700 11px/18px sans-serif;color:#fff;text-align:center;font-style:normal;padding:0 4px;display:none}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.kpis div{background:#ffffff1f;border-radius:16px;padding:10px;text-align:center}.kpis b{display:block;font:700 20px "Reem Kufi"}.kpis span{font-size:12px;opacity:.85}
+main{flex:1;padding:16px 16px 100px;overflow-y:auto}
+.sect{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 10px}.sect h2{font-size:18px}.sect small{color:var(--mute)}
+.ap{background:#fff;border-radius:20px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:62px 1fr;gap:12px;border:1.5px solid transparent;position:relative}
+.ap.now{border-color:var(--rose);box-shadow:0 10px 24px #a8325c1f}
+.ap .tm{text-align:center;border-left:1.5px dashed var(--line);padding-left:10px}.ap .tm b{display:block;font:700 18px "Reem Kufi";color:var(--rose)}.ap .tm small{color:var(--mute);font-size:11px}
+.ap h3{font-size:16px}.ap p{margin:2px 0;color:var(--mute);font-size:13px}
+.ap .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--blush);color:var(--rose);margin-inline-start:6px;vertical-align:middle}
+.tag.ok{background:#e3f4ea;color:var(--ok)}.tag.bad{background:#fbe4e7;color:var(--bad)}.tag.web{background:#fdf2dc;color:var(--warn)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}.empty div{font-size:40px}
+.daybar{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.daybar div{flex:0 0 58px;text-align:center;background:#fff;border-radius:16px;padding:8px 4px;cursor:pointer}.daybar div.on{background:var(--rose);color:#fff}.daybar b{display:block;font-size:18px}.daybar small{font-size:11px}.daybar .dot{display:block;width:6px;height:6px;border-radius:3px;background:var(--gold);margin:3px auto 0}
+.card{background:#fff;border-radius:22px;padding:18px;margin-bottom:12px}
+.ring{width:150px;height:150px;margin:6px auto 10px;position:relative}.ring svg{transform:rotate(-90deg)}.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ring b{font:700 24px "Reem Kufi";color:var(--rose)}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}.line span{color:var(--mute)}.line b{font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:end;gap:6px;height:110px;margin-top:10px}.bars div{flex:1;background:var(--blush);border-radius:8px 8px 4px 4px;position:relative}.bars div.t{background:var(--rose)}.bars small{position:absolute;bottom:-20px;inset-inline:0;text-align:center;font-size:10px;color:var(--mute)}
+.nt{display:flex;gap:12px;background:#fff;border-radius:18px;padding:12px;margin-bottom:8px}.nt .ic{width:40px;height:40px;border-radius:12px;background:var(--blush);display:grid;place-items:center;flex:0 0 auto}.nt p{margin:0}.nt small{color:var(--mute)}
+.tabs{position:fixed;bottom:0;width:100%;max-width:440px;left:50%;transform:translateX(-50%);background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:5}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:12px;padding:6px;border-radius:14px;cursor:pointer}.tabs a span{font-size:21px}.tabs a.on{color:var(--rose);background:var(--blush)}
+.banner{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-140%);width:min(420px,94%);background:#2a1820;color:#fff;border-radius:18px;padding:14px 16px;z-index:9;transition:transform .35s cubic-bezier(.2,.9,.3,1.3);display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px #0005}
+.banner.show{transform:translate(-50%,0)}.banner .ic{font-size:26px}
+.login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:24px;background:linear-gradient(160deg,var(--rose-d),var(--rose) 60%,#c2557b);color:#fff}
+.login .box{background:#fff;color:var(--ink);border-radius:26px;padding:22px;margin-top:22px}
+.lg{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle at 35% 30%,#fff,#f4d3df 45%,#d9a2b6);box-shadow:0 0 0 4px #ffffff55}
+.pin{display:flex;gap:10px;justify-content:center;margin:8px 0}.pin input{width:54px;text-align:center;font-size:22px;padding:8px}
+.modal{position:fixed;inset:0;background:#2a182099;display:none;align-items:end;justify-content:center;z-index:8}.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:440px;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .3s ease}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.install{display:none;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="banner" id="banner"><span class="ic">🔔</span><div><b id="bt">حجز جديد</b><br><small id="bs"></small></div></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script src="data.js"></script>
+<script>
+{
+const L=LU,D=()=>L.D,esc=L.esc,R=L.R,$=s=>document.querySelector(s);
+let ME=null,TAB='today',DAY=L.TD,NOTIF=[],UNREAD=0,deferred=null;
+try{ME=+localStorage.getItem('luStaff')||null;NOTIF=JSON.parse(localStorage.getItem('luNotif_'+ME)||'[]')}catch(e){}
+const me=()=>D().staff.find(s=>s.id===ME);
+const svcTxt=a=>a.svc.map(id=>L.svc(id)?.name).filter(Boolean).join('، ');
+const mins=a=>a.svc.reduce((t,id)=>t+(L.svc(id)?.min||0),0);
+const price=a=>a.svc.reduce((t,id)=>t+(L.svc(id)?.price||0),0);
+const stTag=s=>s==='مكتمل'?'ok':s==='ملغي'||s==='لم تحضر'?'bad':'';
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[880,1175].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.25,c.currentTime+i*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.18+.25);o.start(c.currentTime+i*.18);o.stop(c.currentTime+i*.18+.3)})}catch(e){}}
+function banner(t,s){$('#bt').textContent=t;$('#bs').textContent=s;$('#banner').classList.add('show');beep();try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}clearTimeout(banner.h);banner.h=setTimeout(()=>$('#banner').classList.remove('show'),3800)}
+function saveN(){try{localStorage.setItem('luNotif_'+ME,JSON.stringify(NOTIF.slice(0,30)))}catch(e){}}
+function login(){
+ const brs=D().branches;
+ $('#app').innerHTML=`<div class="login"><div class="lg"></div><h1 style="text-align:center;font-size:28px">لؤلؤة للموظفات</h1><p style="text-align:center;opacity:.9;margin:6px 0 0">مواعيدك، عمولتك، وإشعارات الحجوزات أولاً بأول</p>
+ <div class="box"><label for="lb">الفرع</label><select id="lb">${brs.map(b=>`<option value="${b.id}">فرع ${esc(b.name)}</option>`).join('')}</select>
+ <label for="ls">اسمك</label><select id="ls"></select>
+ <label>الرمز السري <small>(للعيّنة: 1234)</small></label><div class="pin">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" data-p="${i}" aria-label="رقم ${i+1}">`).join('')}</div>
+ <button id="lgo" style="width:100%;margin-top:12px">دخول</button><p id="lerr" style="color:var(--bad);text-align:center;min-height:22px;margin:8px 0 0"></p></div></div>`;
+ const fill=()=>{$('#ls').innerHTML=D().staff.filter(s=>s.branch==$('#lb').value).map(s=>`<option value="${s.id}">${esc(s.name)} · ${esc(s.role)}</option>`).join('')};fill();$('#lb').onchange=fill;
+ document.querySelectorAll('[data-p]').forEach((el,i,a)=>el.addEventListener('input',()=>{if(el.value&&a[i+1])a[i+1].focus()}));
+ $('#lgo').onclick=()=>{const p=[...document.querySelectorAll('[data-p]')].map(x=>x.value).join('');if(p!=='1234'){$('#lerr').textContent='الرمز غير صحيح، جربي 1234';return}
+  ME=+$('#ls').value;localStorage.setItem('luStaff',ME);NOTIF=JSON.parse(localStorage.getItem('luNotif_'+ME)||'[]');render()}
+}
+function header(){const m=me(),today=D().appts.filter(a=>a.staff===ME&&a.date===L.TD&&a.status!=='ملغي');const done=today.filter(a=>a.status==='مكتمل').length;
+ const mo=L.TD.slice(0,7);const sales=D().invoices.filter(i=>i.staff===ME&&i.date.startsWith(mo)).reduce((a,i)=>a+i.sub,0);
+ return `<div class="top"><div class="r"><div><small>${new Date().toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long'})} · فرع ${esc(L.bName(m.branch))}</small><h1>هلا ${esc(m.name.split(' ')[0])} 👋</h1></div><div class="bell" data-go="notif" role="button" aria-label="الإشعارات">🔔<i style="display:${UNREAD?'block':'none'}">${UNREAD}</i></div></div>
+ <div class="kpis"><div><b>${today.length}</b><span>مواعيد اليوم</span></div><div><b>${done}</b><span>منجزة</span></div><div><b>${(sales*m.comm/100).toFixed(1)}</b><span>عمولة الشهر ر.ع</span></div></div></div>`}
+function apCard(a,isNow){const c=D().customers.find(x=>x.id===a.cust)||{};
+ return `<div class="ap ${isNow?'now':''}"><div class="tm"><b>${a.time}</b><small>${mins(a)} د</small></div><div><h3>${esc(c.name||'زبونة')}${a.src==='الموقع'?'<span class="tag web">أونلاين</span>':''}<span class="tag ${stTag(a.status)}">${a.status}</span></h3><p>${esc(svcTxt(a))} · ${R(price(a))}</p>${a.note?`<p>📝 ${esc(a.note)}</p>`:''}
+ <div class="acts">${a.status==='مؤكد'?`<button class="sm" data-st="مكتمل" data-id="${a.id}">✓ تم</button><button class="sm ghost" data-st="لم تحضر" data-id="${a.id}">لم تحضر</button>`:''}<a href="tel:${esc(c.phone||'')}"><button class="sm ghost">📞 اتصال</button></a><a href="https://wa.me/968${esc(c.phone||'')}" target="_blank" rel="noopener"><button class="sm ghost">واتساب</button></a></div></div></div>`}
+const V={};
+V.today=()=>{const list=D().appts.filter(a=>a.staff===ME&&a.date===L.TD).sort((a,b)=>a.time.localeCompare(b.time));const h=new Date().getHours();
+ const nowIdx=list.findIndex(a=>a.status==='مؤكد'&&+a.time.slice(0,2)>=h);
+ return `<div class="sect"><h2>جدول اليوم</h2><small>${list.length} موعد</small></div>`+(list.length?list.map((a,i)=>apCard(a,i===nowIdx)).join(''):`<div class="empty"><div>🌸</div>ما عندك مواعيد اليوم</div>`)};
+V.week=()=>{const out=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=L.iso(d);const n=D().appts.filter(a=>a.staff===ME&&a.date===ds&&a.status!=='ملغي').length;out.push(`<div class="${ds===DAY?'on':''}" data-day="${ds}" role="button"><small>${i===0?'اليوم':d.toLocaleDateString('ar-OM',{weekday:'short'})}</small><b>${d.getDate()}</b>${n?'<span class="dot"></span>':''}</div>`)}
+ const list=D().appts.filter(a=>a.staff===ME&&a.date===DAY).sort((a,b)=>a.time.localeCompare(b.time));
+ return `<div class="sect"><h2>جدولي</h2><small>الأسبوع</small></div><div class="daybar">${out.join('')}</div>`+(list.length?list.map(a=>apCard(a,false)).join(''):`<div class="empty"><div>🗓️</div>يوم فاضي</div>`)};
+V.earn=()=>{const m=me(),mo=L.TD.slice(0,7);const inv=D().invoices.filter(i=>i.staff===ME&&i.date.startsWith(mo));const sales=inv.reduce((a,i)=>a+i.sub,0);const cm=sales*m.comm/100;const target=Math.max(300,Math.ceil(sales/100+1)*100);const pct=Math.min(1,sales/target);
+ const C=2*Math.PI*62;const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=L.iso(d);days.push({l:d.toLocaleDateString('ar-OM',{weekday:'narrow'}),v:D().invoices.filter(x=>x.staff===ME&&x.date===ds).reduce((a,x)=>a+x.sub,0),t:i===0})}const mx=Math.max(...days.map(d=>d.v),1);
+ return `<div class="sect"><h2>أرباحي</h2><small>${new Date().toLocaleDateString('ar-OM',{month:'long'})}</small></div>
+ <div class="card" style="text-align:center"><div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="62" stroke="#f7e4ec" stroke-width="14" fill="none"/><circle cx="75" cy="75" r="62" stroke="#a8325c" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div><span><b>${Math.round(pct*100)}%</b><br><small style="color:var(--mute)">من هدف ${target} ر.ع</small></span></div></div>
+ <div class="line"><span>مبيعاتي هذا الشهر</span><b>${R(sales)}</b></div><div class="line"><span>العمولة (${m.comm}%)</span><b style="color:var(--gold)">${R(cm)}</b></div><div class="line"><span>الراتب الأساسي</span><b>${R(m.salary)}</b></div><div class="line" style="border:0"><span>المستحق المتوقع</span><b style="color:var(--rose);font-size:18px">${R(m.salary+cm)}</b></div></div>
+ <div class="card"><h3 style="font-size:16px">آخر 7 أيام</h3><div class="bars">${days.map(d=>`<div class="${d.t?'t':''}" style="height:${Math.max(6,d.v/mx*100)}%"><small>${d.l}</small></div>`).join('')}</div><div style="height:22px"></div></div>
+ <div class="card"><h3 style="font-size:16px;margin-bottom:6px">إنجازاتي</h3><div class="line"><span>خدمات مكتملة</span><b>${inv.length}</b></div><div class="line" style="border:0"><span>أكثر خدمة</span><b>${(()=>{const c={};inv.forEach(i=>i.lines.forEach(l=>c[l.name]=(c[l.name]||0)+1));return esc(Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—')})()}</b></div></div>`};
+V.notif=()=>{UNREAD=0;return `<div class="sect"><h2>الإشعارات</h2><small>${NOTIF.length}</small></div>`+(NOTIF.length?NOTIF.map(n=>`<div class="nt"><div class="ic">${n.i}</div><div><p><b>${esc(n.t)}</b></p><small>${esc(n.s)} · ${new Date(n.at).toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join(''):`<div class="empty"><div>🔕</div>ما في إشعارات لسا.<br><small>جربي تحجزين من موقع الحجز وشوفي الإشعار يوصل هنا.</small></div>`)};
+V.me=()=>{const m=me();return `<div class="sect"><h2>حسابي</h2></div><div class="card"><div class="line"><span>الاسم</span><b>${esc(m.name)}</b></div><div class="line"><span>التخصص</span><b>${esc(m.role)}</b></div><div class="line"><span>الفرع</span><b>${esc(L.bName(m.branch))}</b></div><div class="line" style="border:0"><span>الجوال</span><b>${esc(m.phone)}</b></div></div>
+ <button class="ghost install" id="inst" style="width:100%">📲 تثبيت التطبيق على الجوال</button>
+ <p style="color:var(--mute);font-size:13px;text-align:center">على الآيفون: زر المشاركة ← «إضافة إلى الشاشة الرئيسية»</p>
+ <button class="ghost" id="out" style="width:100%;margin-top:6px">تسجيل خروج</button>`};
+function render(){L.reload();if(!ME||!me()){login();return}
+ const tabs=[['today','🗓','اليوم'],['week','📅','جدولي'],['earn','💰','أرباحي'],['me','👤','حسابي']];
+ $('#app').innerHTML=header()+`<main>${V[TAB]()}</main><nav class="tabs">${tabs.map(t=>`<a class="${TAB===t[0]?'on':''}" data-go="${t[0]}" role="button"><span>${t[1]}</span>${t[2]}</a>`).join('')}</nav>`;
+ const ib=$('#inst');if(ib&&deferred){ib.style.display='block';ib.onclick=()=>{deferred.prompt();deferred=null;ib.style.display='none'}}
+ const ob=$('#out');if(ob)ob.onclick=()=>{localStorage.removeItem('luStaff');ME=null;TAB='today';render()};
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-day],[data-st]');if(!t)return;const d=t.dataset;
+ if(d.go){TAB=d.go;render();window.scrollTo(0,0)}
+ else if(d.day){DAY=d.day;render()}
+ else if(d.st){L.reload();const a=D().appts.find(x=>x.id==d.id);if(!a)return;a.status=d.st;
+  if(d.st==='مكتمل'&&!D().invoices.some(i=>i.ap===a.id)){const sub=price(a),vat=+(sub*L.VAT).toFixed(3);D().invoices.push({id:D().nextId++,ap:a.id,no:'INV-'+(5000+D().invoices.length),branch:a.branch,cust:a.cust,staff:a.staff,date:a.date,lines:a.svc.map(id=>{const s=L.svc(id);return{svc:id,name:s.name,price:s.price,qty:1}}),disc:0,sub,vat,total:+(sub+vat).toFixed(3),pays:[]})}
+  L.save();L.ping('status',`${me().name.split(' ')[0]}: موعد ${a.time} ← ${d.st}`);render()}
+});
+window.addEventListener('storage',e=>{
+ if(e.key==='salonPing'&&e.newValue&&ME){try{const p=JSON.parse(e.newValue);if(p.type!=='booking')return;L.reload();
+  const a=[...D().appts].reverse().find(x=>x.src==='الموقع');if(a&&a.staff===ME){const c=D().customers.find(x=>x.id===a.cust)||{};
+   NOTIF.unshift({i:'✨',t:'حجز جديد لك الساعة '+a.time,s:`${c.name||'زبونة'} · ${svcTxt(a)} · ${a.date}`,at:Date.now()});UNREAD++;saveN();banner('حجز جديد لك 🎉',`${c.name||'زبونة'} · ${a.date} الساعة ${a.time}`)}
+  else{NOTIF.unshift({i:'📍',t:'حجز جديد في الفرع',s:p.data,at:Date.now()});saveN()}render()}catch(_){}}
+ else if(e.key==='salonDemo1'&&ME)render();
+});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const ib=$('#inst');if(ib)ib.style.display='block'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+}
+</script>
+</body>
+</html>
