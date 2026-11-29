@@ -26,14 +26,27 @@ a.c span.go{margin-top:auto;font-weight:700;color:#a8325c}
 <div class="w">
  <div class="lg"></div>
  <h1>منظومة صالون لؤلؤة</h1>
- <p class="sub">نظام متكامل لـ 6 فروع: موقع حجز أونلاين للزبونات، تطبيق جوال للموظفات، ولوحة إدارة كاملة للفواتير والمبيعات والرواتب. كل الأجزاء مربوطة ببعض لحظياً.</p>
+ <p class="sub">رابط واحد للكل: كل شخص يدخل على قسمه. نظام متكامل لـ 6 فروع: موقع حجز أونلاين للزبونات، تطبيق جوال للموظفات، ولوحة إدارة كاملة للفواتير والمبيعات والرواتب. كل الأجزاء مربوطة ببعض لحظياً.</p>
  <div class="g">
-  <a class="c" href="book.html"><div class="i">🌸</div><h2>موقع الحجز للزبونات</h2><p>الزبونة تحجز من جوالها في دقيقة.</p><ul><li>اختيار الخدمات والفرع والخبيرة</li><li>أوقات متاحة حقيقية بدون تعارض</li><li>رقم حجز وتتبّع وإلغاء الموعد</li></ul><span class="go">افتحي الموقع ←</span></a>
-  <a class="c" href="staff.html"><div class="i">📱</div><h2>تطبيق الموظفات</h2><p>ينزل على الجوال كتطبيق (PWA).</p><ul><li>جدول اليوم والأسبوع</li><li>إشعار فوري لما ينحجز لها موعد</li><li>العمولة والمستحق والهدف الشهري</li></ul><span class="go">افتحي التطبيق ← <small>(الرمز 1234)</small></span></a>
-  <a class="c" href="admin.html"><div class="i">📊</div><h2>لوحة الإدارة</h2><p>إدارة الفروع الستة من مكان واحد.</p><ul><li>المواعيد والفواتير بالضريبة 5%</li><li>المدفوعات والمصاريف والرواتب</li><li>التقارير وأداء كل فرع</li></ul><span class="go">افتحي اللوحة ←</span></a>
+  <a class="c" href="book.html"><div class="i">🌸</div><h2>أنا زبونة</h2><p>احجزي موعدك أونلاين وتابعي حجوزاتك.</p><ul><li>اختيار الخدمة والفرع والخبيرة</li><li>أوقات متاحة حقيقية</li><li>تتبّع وإلغاء الموعد برقم الجوال</li></ul><span class="go">ادخلي للحجز ←</span></a>
+  <a class="c" href="staff.html"><div class="i">📱</div><h2>أنا موظفة</h2><p>جدولك وعمولتك وإشعارات الحجوزات.</p><ul><li>دخول باسمك ورمزك السري</li><li>إشعار فوري للحجز الجديد</li><li>ينزل على الجوال كتطبيق</li></ul><span class="go">دخول الموظفات ← <small>(الرمز 1234)</small></span></a>
+  <a class="c" href="#" id="adm"><div class="i">🔐</div><h2>الإدارة</h2><p>لوحة التحكم الكاملة للفروع الستة.</p><ul><li>الفواتير والمدفوعات والمصاريف</li><li>الرواتب والعمولات</li><li>التقارير وأداء الفروع</li></ul><span class="go">دخول الإدارة ← <small>(كلمة السر: lulua2026)</small></span></a>
  </div>
- <div class="tip">💡 للتجربة: افتحي <b>تطبيق الموظفات</b> و<b>لوحة الإدارة</b> في تبويبين، واحجزي موعد من <b>موقع الحجز</b>، وبيوصل الإشعار لهم فوراً.</div>
+ <div id="pw" style="display:none;position:fixed;inset:0;background:#2a1820aa;align-items:center;justify-content:center;padding:16px;z-index:9">
+  <form id="pf" style="background:#fff;color:#2a1820;border-radius:24px;padding:24px;width:min(380px,100%);text-align:center">
+   <div style="font-size:40px">🔐</div><h2 style="font:700 24px 'Reem Kufi';margin:6px 0 4px;color:#a8325c">دخول الإدارة</h2><p style="margin:0 0 14px;color:#8a7380">اكتب كلمة السر</p>
+   <input id="pi" type="password" autocomplete="current-password" aria-label="كلمة السر" style="width:100%;font:16px 'IBM Plex Sans Arabic';padding:12px;border:1.5px solid #ecdde3;border-radius:14px;min-height:50px;text-align:center">
+   <p id="pe" style="color:#b42335;min-height:22px;margin:8px 0"></p>
+   <div style="display:flex;gap:10px"><button type="submit" style="flex:1;font:500 16px 'IBM Plex Sans Arabic';border:0;border-radius:14px;min-height:48px;background:#a8325c;color:#fff;cursor:pointer">دخول</button><button type="button" id="pc" style="flex:1;font:500 16px 'IBM Plex Sans Arabic';border:1.5px solid #ecdde3;border-radius:14px;min-height:48px;background:#fff;color:#a8325c;cursor:pointer">إلغاء</button></div>
+  </form>
+ </div>
  <p class="f">عيّنة عرض ببيانات تجريبية · تصميم وتطوير وهج</p>
 </div>
+<script>
+const pw=document.getElementById('pw');
+document.getElementById('adm').onclick=e=>{e.preventDefault();pw.style.display='flex';setTimeout(()=>document.getElementById('pi').focus(),50)};
+document.getElementById('pc').onclick=()=>pw.style.display='none';
+document.getElementById('pf').onsubmit=e=>{e.preventDefault();if(document.getElementById('pi').value==='lulua2026'){try{sessionStorage.setItem('luAdmin','1')}catch(_){}location.href='admin.html'}else{document.getElementById('pe').textContent='كلمة السر غير صحيحة'}};
+</script>
 </body>
 </html>
