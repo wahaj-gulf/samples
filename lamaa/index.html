@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لمعة — نظام إدارة مغسلة السيارات</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/800.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<style>
+:root{--bg:#07090d;--s1:#0e1218;--s2:#151a22;--ln:#232a35;--tx:#e9edf3;--mu:#8a94a6;--ac:#2ef2c4;--ac2:#18a7ff;--wr:#ffb547;--dn:#ff5d6c;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;background:var(--s2);border:1px solid var(--ln);font-weight:600;transition:.18s}
+.btn:hover{border-color:#3a4454;transform:translateY(-1px)}
+.btn.p{background:var(--ac);color:#04130f;border-color:var(--ac);box-shadow:0 0 24px -8px var(--ac)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.d{color:var(--dn)}
+input,select,textarea{width:100%;background:var(--s1);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #2ef2c422}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 5px}
+.hid{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+#login .art{background:linear-gradient(180deg,#07090d00,#07090d),url(img4.jpg) center/cover;position:relative}
+#login .art h2{position:absolute;bottom:48px;inset-inline-start:48px;font-size:34px;font-weight:800;line-height:1.3;max-width:420px}
+#login .art h2 span{color:var(--ac)}
+#login form{align-self:center;justify-self:center;width:min(380px,90vw);padding:24px 0}
+.demo{margin-top:16px;padding:12px;border:1px dashed var(--ln);border-radius:10px;font-size:12px;color:var(--mu)}
+.demo b{color:var(--tx)}
+/* shell */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--s1);border-inline-end:1px solid var(--ln);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-bottom:26px;padding:0 6px}
+.logo small{display:block;font-size:11px;color:var(--mu);font-weight:400}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--mu);cursor:pointer;margin-bottom:2px;font-weight:600;transition:.15s;position:relative}
+nav a:hover{color:var(--tx);background:var(--s2)}
+nav a.on{color:var(--tx);background:var(--s2)}
+nav a.on::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+nav svg{width:18px;height:18px;flex:none}
+.side-ft{margin-top:auto;display:flex;gap:8px}
+main{padding:24px 28px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font-size:24px;font-weight:800}
+.top p{color:var(--mu);font-size:13px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools input,.tools select{width:auto;min-width:150px}
+.grid>*{min-width:0}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k2{grid-template-columns:2fr 1fr}
+.kpi .l{color:var(--mu);font-size:12px}
+.kpi .v{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .t{font-size:12px;color:var(--ac)}
+.gauges{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap}
+.gauge{text-align:center}
+.gauge svg{width:120px;height:80px}
+.gauge .gv{font-size:20px;font-weight:800;margin-top:-30px}
+.gauge .gl{font-size:12px;color:var(--mu);margin-top:4px}
+h3{font-size:15px;font-weight:700;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mu);font-weight:600;text-align:start;padding:10px;border-bottom:1px solid var(--ln)}
+td{padding:11px 10px;border-bottom:1px solid #1a2029}
+tr:hover td{background:#ffffff05}
+.tbl{overflow-x:auto}
+.plate{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cfd6e0;background:#f4f6f9;color:#111;border-radius:6px;padding:1px 8px;font-weight:800;font-size:12px;letter-spacing:.5px;direction:ltr}
+.plate i{font-style:normal;background:#c8102e;color:#fff;font-size:9px;padding:0 4px;border-radius:3px}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;background:var(--s2);border:1px solid var(--ln)}
+.tag.g{color:var(--ac);border-color:#2ef2c444}.tag.b{color:var(--ac2);border-color:#18a7ff44}.tag.w{color:var(--wr);border-color:#ffb54744}.tag.r{color:var(--dn);border-color:#ff5d6c44}
+/* kanban */
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:12px;min-height:300px;transition:.15s}
+.col.over{border-color:var(--ac);background:#2ef2c408}
+.col h4{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.col h4 span{color:var(--mu)}
+.job{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:8px;cursor:grab;transition:transform .15s,box-shadow .15s}
+.job:hover{box-shadow:0 8px 24px -12px #000}
+.job.drag{opacity:.4}
+.job .r1{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.job .m{color:var(--mu);font-size:12px}
+.job .acts{display:flex;gap:6px;margin-top:8px}
+/* packages */
+.pk{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.pcard{overflow:hidden;padding:0}
+.pcard .im{height:130px;background-size:cover;background-position:center;position:relative}
+.pcard .im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--s1))}
+.pcard .bd{padding:14px}
+.pcard .pr{font-size:22px;font-weight:800;color:var(--ac)}
+/* modal & toast */
+.ov{position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:22px;width:min(480px,100%);max-height:90vh;overflow:auto}
+.modal .ft{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toasts{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center}
+[dir=ltr] #toasts{transform:translateX(-50%)}
+.toast{background:var(--s2);border:1px solid var(--ln);border-inline-start:3px solid var(--ac);padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px #0008;font-weight:600}
+.empty{text-align:center;padding:40px 10px;color:var(--mu)}
+.empty svg{width:56px;height:56px;opacity:.5;margin-bottom:8px}
+.phone{background:#0b141a;border-radius:18px;padding:14px;border:1px solid var(--ln)}
+.bubble{background:#005c4b;color:#e9fdf6;padding:10px 12px;border-radius:12px 12px 2px 12px;line-height:1.7;white-space:pre-line;max-width:90%;margin-inline-start:auto}
+.wa{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:12px;margin-bottom:10px}
+.mb{display:none}
+#receipt{display:none}
+@media print{body *{visibility:hidden}#receipt,#receipt *{visibility:visible}#receipt{display:block;position:absolute;inset:0;color:#000;background:#fff;padding:20px;font-size:13px}}
+@media (max-width:900px){
+ #login{grid-template-columns:1fr}#login .art{height:220px}#login .art h2{font-size:22px;bottom:20px;inset-inline-start:20px}
+ #app{grid-template-columns:1fr}
+ aside{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;padding:6px;z-index:40;border-top:1px solid var(--ln);border-inline-end:0}
+ aside .logo,.side-ft{display:none}
+ nav{display:flex;width:100%;justify-content:space-between;overflow-x:auto}
+ nav a{flex-direction:column;gap:2px;font-size:10px;padding:6px 8px;margin:0;white-space:nowrap}
+ nav a.on::before{display:none}nav a.on{color:var(--ac)}
+ main{padding:16px 14px 90px}
+ .k4{grid-template-columns:1fr 1fr}.k2{grid-template-columns:1fr}
+ .mb{display:flex}.kpi .v{font-size:20px}
+ .tools input,.tools select{min-width:0;flex:1}
+ .board{grid-template-columns:repeat(4,80vw);scroll-snap-type:x mandatory}.col{scroll-snap-align:start}
+ .hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="lg" viewBox="0 0 48 48"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ef2c4"/><stop offset="1" stop-color="#18a7ff"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="#0e1218" stroke="url(#lgg)" stroke-width="2"/><path d="M24 9c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z" fill="url(#lgg)"/><path d="M20 27a4 4 0 0 0 4 4" stroke="#07090d" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M36 8l1.2 2.8L40 12l-2.8 1.2L36 16l-1.2-2.8L32 12l2.8-1.2z" fill="#fff"/></symbol>
+</defs></svg>
+
+<section id="login">
+ <div class="art"><h2 data-t="hero">كل سيارة تطلع <span>لامعة</span>،<br>وكل ريال محسوب.</h2></div>
+ <form id="lf">
+  <div class="logo"><svg width="44" height="44"><use href="#lg"/></svg><div>لمعة<small data-t="sub">نظام إدارة المغسلة والتلميع</small></div></div>
+  <h1 style="font-size:22px;margin:8px 0 4px" data-t="welcome">أهلاً بعودتك</h1>
+  <p style="color:var(--mu);margin-bottom:6px" data-t="signin">سجّل الدخول لمتابعة شغل اليوم</p>
+  <label data-t="user">اسم المستخدم</label><input id="lu" value="admin" autocomplete="username">
+  <label data-t="pass">كلمة المرور</label><input id="lp" type="password" value="lamaa2026" autocomplete="current-password">
+  <button class="btn p" style="width:100%;justify-content:center;margin-top:18px" data-t="login">دخول</button>
+  <div class="demo"><span data-t="demo">بيانات تجريبية:</span> <b>admin</b> / <b>lamaa2026</b></div>
+  <button type="button" class="btn sm" style="margin-top:12px" onclick="toggleLang()">EN / ع</button>
+ </form>
+</section>
+
+<div id="app" class="hid">
+ <aside>
+  <div class="logo"><svg width="40" height="40"><use href="#lg"/></svg><div>لمعة<small data-t="sub">نظام إدارة المغسلة والتلميع</small></div></div>
+  <nav id="nav"></nav>
+  <div class="side-ft"><button class="btn sm" onclick="toggleLang()">EN / ع</button><button class="btn sm" onclick="logout()" data-t="logout">خروج</button></div>
+ </aside>
+ <main id="main"></main>
+</div>
+<div id="toasts"></div>
+<div id="receipt"></div>
+
+<script>
+// ---------- i18n ----------
+const T={
+ar:{dash:"لوحة التحكم",book:"الحجوزات",board:"لوحة العمل",pkgs:"الباقات",subs:"الاشتراكات",staff:"العمال والعمولات",report:"التقرير اليومي",cust:"العملاء",
+hero:"كل سيارة تطلع <span>لامعة</span>،<br>وكل ريال محسوب.",sub:"نظام إدارة المغسلة والتلميع",welcome:"أهلاً بعودتك",signin:"سجّل الدخول لمتابعة شغل اليوم",user:"اسم المستخدم",pass:"كلمة المرور",login:"دخول",demo:"بيانات تجريبية:",logout:"خروج",
+received:"مستلمة",washing:"قيد الغسيل",ready:"جاهزة",delivered:"تم التسليم",today:"إيراد اليوم",cars:"سيارات اليوم",active:"اشتراكات فعّالة",avg:"متوسط الفاتورة",
+newBook:"حجز جديد",search:"ابحث برقم اللوحة أو الاسم…",all:"الكل",plate:"اللوحة",customer:"العميل",phone:"الهاتف",car:"السيارة",pkg:"الباقة",worker:"العامل",time:"الوقت",status:"الحالة",price:"السعر",actions:"إجراءات",
+save:"حفظ",cancel:"إلغاء",del:"حذف",edit:"تعديل",print:"طباعة الإيصال",notify:"إشعار العميل",send:"إرسال (معاينة)",emptyT:"لا توجد نتائج",emptyD:"جرّب تغيير البحث أو أضف حجزاً جديداً.",
+weekRev:"إيرادات آخر 7 أيام",mix:"توزيع الباقات",capacity:"إشغال المحطات",sat:"رضا العملاء",speed:"سرعة الإنجاز",recent:"آخر الحجوزات",
+newPkg:"باقة جديدة",name:"الاسم",dur:"المدة (دقيقة)",cat:"الفئة",wash:"غسيل",polish:"تلميع",ceramic:"سيراميك",ppf:"حماية PPF",min:"د",
+newSub:"اشتراك جديد",plan:"الخطة",visits:"الزيارات المتبقية",expires:"ينتهي",useVisit:"استخدم زيارة",renew:"تجديد",
+newWorker:"عامل جديد",rate:"نسبة العمولة %",jobs:"المهام",sales:"المبيعات",comm:"العمولة",
+total:"الإجمالي",cash:"نقداً",card:"بطاقة",method:"طريقة الدفع",byPkg:"حسب الباقة",byWorker:"حسب العامل",printRep:"طباعة التقرير",
+saved:"تم الحفظ",deleted:"تم الحذف",moved:"تم نقل السيارة إلى",sent:"تمت المعاينة — لم يُرسل شيء فعلياً",badLogin:"بيانات الدخول غير صحيحة",confirmDel:"تأكيد حذف",
+msgReady:"مرحباً {n} 👋\nسيارتك {p} جاهزة للاستلام في لمعة ✨\nالباقة: {k}\nالمبلغ: {a}\nشكراً لثقتك!",msgRecv:"مرحباً {n}\nاستلمنا سيارتك {p} وبدأنا العمل عليها. سنبلغك عند الجاهزية.",
+cur:"ر.ع",thanks:"شكراً لزيارتكم — لمعة",note:"معاينة فقط — لا يتم إرسال رسائل حقيقية",fromSub:"من اشتراك"},
+en:{dash:"Dashboard",book:"Bookings",board:"Job Board",pkgs:"Packages",subs:"Memberships",staff:"Workers & Commission",report:"Daily Report",cust:"Customers",
+hero:"Every car leaves <span>shining</span>,<br>every rial accounted for.",sub:"Car wash & detailing system",welcome:"Welcome back",signin:"Sign in to run today's shift",user:"Username",pass:"Password",login:"Sign in",demo:"Demo credentials:",logout:"Sign out",
+received:"Received",washing:"Washing",ready:"Ready",delivered:"Delivered",today:"Today's revenue",cars:"Cars today",active:"Active memberships",avg:"Avg. ticket",
+newBook:"New booking",search:"Search plate or name…",all:"All",plate:"Plate",customer:"Customer",phone:"Phone",car:"Car",pkg:"Package",worker:"Worker",time:"Time",status:"Status",price:"Price",actions:"Actions",
+save:"Save",cancel:"Cancel",del:"Delete",edit:"Edit",print:"Print receipt",notify:"Notify customer",send:"Send (preview)",emptyT:"Nothing here",emptyD:"Try a different search or add a booking.",
+weekRev:"Revenue, last 7 days",mix:"Package mix",capacity:"Bay utilisation",sat:"Satisfaction",speed:"On-time rate",recent:"Recent bookings",
+newPkg:"New package",name:"Name",dur:"Duration (min)",cat:"Category",wash:"Wash",polish:"Polish",ceramic:"Ceramic",ppf:"PPF",min:"min",
+newSub:"New membership",plan:"Plan",visits:"Visits left",expires:"Expires",useVisit:"Use visit",renew:"Renew",
+newWorker:"New worker",rate:"Commission %",jobs:"Jobs",sales:"Sales",comm:"Commission",
+total:"Total",cash:"Cash",card:"Card",method:"Payment",byPkg:"By package",byWorker:"By worker",printRep:"Print report",
+saved:"Saved",deleted:"Deleted",moved:"Moved to",sent:"Preview only — nothing was sent",badLogin:"Wrong username or password",confirmDel:"Confirm delete",
+msgReady:"Hi {n} 👋\nYour car {p} is ready for pickup at Lamaa ✨\nPackage: {k}\nAmount: {a}\nThank you!",msgRecv:"Hi {n}\nWe received your car {p} and started work. We'll let you know when it's ready.",
+cur:"OMR",thanks:"Thank you — Lamaa",note:"Preview only — no real messages are sent",fromSub:"Membership"}};
+let lang='ar';try{lang=localStorage.getItem('lamaa_lang')||'ar'}catch(e){}
+const t=k=>T[lang][k]??k;
+const money=v=>(+v).toFixed(3)+' '+t('cur');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- data layer (swap internals for Supabase) ----------
+const db={
+ KEY:'lamaa_db_v2',data:null,
+ load(){try{const r=localStorage.getItem(this.KEY);if(r){this.data=JSON.parse(r);return}}catch(e){}this.data=seed();this.persist()},
+ persist(){try{localStorage.setItem(this.KEY,JSON.stringify(this.data))}catch(e){}},
+ all(tb){return this.data[tb]},
+ get(tb,id){return this.data[tb].find(x=>x.id===id)},
+ insert(tb,o){o.id=o.id||tb[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,5);this.data[tb].unshift(o);this.persist();return o},
+ update(tb,id,p){const o=this.get(tb,id);Object.assign(o,p);this.persist();return o},
+ remove(tb,id){this.data[tb]=this.data[tb].filter(x=>x.id!==id);this.persist()}
+};
+function seed(){
+ const pk=[
+ {id:'p1',ar:'غسيل خارجي سريع',en:'Express exterior wash',cat:'wash',price:2.5,dur:20,img:'photo-1520340356584-f9917d1eea6f'},
+ {id:'p2',ar:'غسيل شامل داخلي وخارجي',en:'Full in & out wash',cat:'wash',price:5,dur:45,img:'photo-1605164599901-db7f68c4b175'},
+ {id:'p3',ar:'تلميع ونانو',en:'Machine polish + nano',cat:'polish',price:25,dur:180,img:'photo-1601362840469-51e4d8d58785'},
+ {id:'p4',ar:'نانو سيراميك 9H',en:'9H ceramic coating',cat:'ceramic',price:120,dur:480,img:'photo-1503376780353-7e6692767b70'},
+ {id:'p5',ar:'حماية PPF كاملة',en:'Full body PPF',cat:'ppf',price:650,dur:1440,img:'photo-1494976388531-d1058494cdd8'},
+ {id:'p6',ar:'تنظيف مقصورة بالبخار',en:'Steam interior detail',cat:'polish',price:15,dur:90,img:'photo-1552519507-da3b142c6e3d'}];
+ const names=['سالم البلوشي','خالد الحارثي','محمد الكندي','أحمد الرواحي','سعيد المعمري','يوسف الهنائي','فهد السيابي','علي الشكيلي','ناصر العامري','مريم البوسعيدية','هلال الجابري','حمد الغافري','سلطان الحبسي','عبدالله الفارسي'];
+ const cars=['Toyota Land Cruiser','Nissan Patrol','Lexus LX600','Toyota Camry','GMC Yukon','Hyundai Tucson','Mitsubishi Pajero','Kia Sportage','Ford Ranger','Mercedes G63','Range Rover','Honda Accord'];
+ const L='ABDHMRSTWY';
+ const cust=names.map((n,i)=>({id:'c'+i,name:n,phone:'+968 9'+(1000000+i*73541).toString().slice(0,7),plate:(10000+i*4137%89999)+' '+L[i%10]+L[(i*3)%10],car:cars[i%cars.length]}));
+ const st=[{id:'w1',name:'راجو كومار',rate:10},{id:'w2',name:'أنور حسين',rate:12},{id:'w3',name:'سعيد الوهيبي',rate:15},{id:'w4',name:'جون ماثيو',rate:10}];
+ const stats=['received','washing','ready','delivered'];
+ const bk=[];const now=new Date();
+ for(let d=0;d<7;d++){const n=d===0?12:6+((d*5)%7);for(let j=0;j<n;j++){
+  const c=cust[(d*3+j)%cust.length],p=pk[[0,1,0,1,5,1,0,2,1,0,1,3][(j+d*5)%12]];
+  const dt=new Date(now);dt.setDate(dt.getDate()-d);dt.setHours(8+j%12,(j*17)%60,0,0);
+  bk.push({id:'b'+d+'_'+j,cid:c.id,name:c.name,phone:c.phone,plate:c.plate,car:c.car,pkg:p.id,price:p.price,worker:st[(j+d)%4].id,
+   status:d===0?stats[j%4]:'delivered',method:j%3?'card':'cash',at:dt.toISOString(),sub:false});}}
+ const sb=[
+ {id:'s1',cid:'c0',name:names[0],plate:cust[0].plate,plan:'gold',visits:6,exp:addD(40)},
+ {id:'s2',cid:'c3',name:names[3],plate:cust[3].plate,plan:'silver',visits:2,exp:addD(12)},
+ {id:'s3',cid:'c7',name:names[7],plate:cust[7].plate,plan:'platinum',visits:14,exp:addD(85)},
+ {id:'s4',cid:'c9',name:names[9],plate:cust[9].plate,plan:'gold',visits:0,exp:addD(-3)},
+ {id:'s5',cid:'c11',name:names[11],plate:cust[11].plate,plan:'silver',visits:4,exp:addD(22)}];
+ return{packages:pk,customers:cust,workers:st,bookings:bk,subs:sb};
+}
+function addD(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+const PLANS={silver:{ar:'فضي — 4 غسلات',en:'Silver — 4 washes',price:15,v:4},gold:{ar:'ذهبي — 8 غسلات',en:'Gold — 8 washes',price:28,v:8},platinum:{ar:'بلاتيني — 16 غسلة + تلميع',en:'Platinum — 16 + polish',price:60,v:16}};
+const pname=id=>{const p=db.get('packages',id);return p?p[lang]:'—'};
+const wname=id=>db.get('workers',id)?.name||'—';
+const isToday=iso=>new Date(iso).toDateString()===new Date().toDateString();
+const plateH=p=>`<span class="plate"><i>OM</i>${esc(p)}</span>`;
+const stTag={received:'b',washing:'w',ready:'g',delivered:''};
+
+// ---------- ui helpers ----------
+function toast(m){const el=document.createElement('div');el.className='toast';el.textContent=m;$('#toasts').appendChild(el);
+ anime({targets:el,translateY:[20,0],opacity:[0,1],duration:350,easing:'easeOutCubic'});
+ setTimeout(()=>anime({targets:el,opacity:0,translateY:10,duration:300,easing:'easeInCubic',complete:()=>el.remove()}),2400)}
+function $(s){return document.querySelector(s)}
+function modal(title,body,onSave,saveLbl){
+ const ov=document.createElement('div');ov.className='ov';
+ ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h3>${title}</h3><div>${body}</div><div class="ft"><button class="btn" data-x>${t('cancel')}</button>${onSave?`<button class="btn p" data-s>${saveLbl||t('save')}</button>`:''}</div></div>`;
+ document.body.appendChild(ov);const m=ov.querySelector('.modal');
+ if(window.Motion)Motion.animate(m,{opacity:[0,1],scale:[.96,1]},{duration:.25,easing:[.2,.8,.2,1]});
+ const close=()=>ov.remove();
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.hasAttribute('data-x'))close()});
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
+ if(onSave)ov.querySelector('[data-s]').onclick=()=>{if(onSave(m)!==false)close()};
+ const f=m.querySelector('input,select');f&&f.focus();return m}
+const emptyH=()=>`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13M5 13h14v4H5zM7 17v2M17 17v2"/></svg><div style="font-weight:700;color:var(--tx)">${t('emptyT')}</div><div>${t('emptyD')}</div></div>`;
+function countUp(el,to,fmt){const o={v:0};anime({targets:o,v:to,duration:1100,easing:'easeOutExpo',update:()=>el.textContent=fmt(o.v)})}
+
+// ---------- nav ----------
+const ICON={dash:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z',book:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',board:'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v6h-4z',pkgs:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',subs:'M12 17l-5 3 1-6-4-4 6-1 2-5 2 5 6 1-4 4 1 6z',staff:'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0',report:'M4 20V10M10 20V4M16 20v-7M22 20H2'};
+const PAGES=['dash','board','book','pkgs','subs','staff','report'];
+let cur='dash',charts=[];
+function renderNav(){$('#nav').innerHTML=PAGES.map(p=>`<a class="${p===cur?'on':''}" onclick="go('${p}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[p]}"/></svg>${t(p)}</a>`).join('')}
+function go(p){cur=p;charts.forEach(c=>c.destroy());charts=[];renderNav();const m=$('#main');m.innerHTML=V[p]();(A[p]||(()=>{}))();
+ anime({targets:'#main > *',opacity:[0,1],translateY:[12,0],delay:anime.stagger(50),duration:450,easing:'easeOutCubic'});
+ try{localStorage.setItem('lamaa_page',p)}catch(e){}}
+function head(title,sub,tools=''){return`<div class="top"><div><h1>${title}</h1><p>${sub||''}</p></div><div class="tools">${tools}</div></div>`}
+function applyStatic(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t))}
+function toggleLang(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lamaa_lang',lang)}catch(e){}applyStatic();if(!$('#app').classList.contains('hid'))go(cur)}
+
+// ---------- views ----------
+const V={},A={};
+const dateStr=()=>new Date().toLocaleDateString(lang==='ar'?'ar-OM':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+function gauge(id,val,lbl){const L=157;return`<div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 62a50 50 0 0 1 100 0" stroke="#232a35" stroke-width="10" fill="none" stroke-linecap="round"/><path id="${id}" d="M10 62a50 50 0 0 1 100 0" stroke="url(#gg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" data-v="${val}"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#18a7ff"/><stop offset="1" stop-color="#2ef2c4"/></linearGradient></defs></svg><div class="gv"><span data-g="${val}">0</span>%</div><div class="gl">${lbl}</div></div>`}
+V.dash=()=>{const tb=db.all('bookings').filter(b=>isToday(b.at));const rev=tb.reduce((s,b)=>s+(b.sub?0:+b.price),0);const act=db.all('subs').filter(s=>s.visits>0&&new Date(s.exp)>=new Date()).length;
+ return head(t('dash'),dateStr(),`<button class="btn p" onclick="bookForm()">+ ${t('newBook')}</button>`)+
+ `<div class="grid k4">${[['today',rev,v=>money(v)],['cars',tb.length,v=>Math.round(v)],['active',act,v=>Math.round(v)],['avg',tb.length?rev/tb.length:0,v=>money(v)]].map((k,i)=>`<div class="card kpi"><div class="l">${t(k[0])}</div><div class="v" data-k="${i}">0</div><div class="t">▲ ${[12,8,3,5][i]}%</div></div>`).join('')}</div>
+ <div class="grid k2" style="margin-top:14px"><div class="card"><h3>${t('weekRev')}</h3><div style="height:240px"><canvas id="c1"></canvas></div></div><div class="card"><h3>${t('mix')}</h3><div style="height:240px"><canvas id="c2"></canvas></div></div></div>
+ <div class="grid k2" style="margin-top:14px"><div class="card"><h3>${t('recent')}</h3>${bookTable(db.all('bookings').slice(0,6),true)}</div><div class="card"><h3>${t('capacity')}</h3><div class="gauges">${gauge('g1',Math.min(96,40+tb.length*4),t('capacity'))}${gauge('g2',94,t('sat'))}${gauge('g3',88,t('speed'))}</div></div></div>`};
+A.dash=()=>{const tb=db.all('bookings').filter(b=>isToday(b.at));const rev=tb.reduce((s,b)=>s+(b.sub?0:+b.price),0);const act=db.all('subs').filter(s=>s.visits>0&&new Date(s.exp)>=new Date()).length;
+ const vals=[[rev,v=>money(v)],[tb.length,v=>Math.round(v)],[act,v=>Math.round(v)],[tb.length?rev/tb.length:0,v=>money(v)]];
+ document.querySelectorAll('[data-k]').forEach((e,i)=>countUp(e,vals[i][0],vals[i][1]));
+ document.querySelectorAll('.gauge path[data-v]').forEach(p=>anime({targets:p,strokeDashoffset:[157,157-157*p.dataset.v/100],duration:1400,easing:'easeOutExpo'}));
+ document.querySelectorAll('[data-g]').forEach(e=>countUp(e,+e.dataset.g,v=>Math.round(v)));
+ if(!window.Chart)return;Chart.defaults.color='#8a94a6';Chart.defaults.font.family='Cairo';Chart.defaults.borderColor='#1a2029';
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
+ const sums=days.map(d=>db.all('bookings').filter(b=>new Date(b.at).toDateString()===d.toDateString()&&!b.sub).reduce((s,b)=>s+ +b.price,0));
+ const ctx=$('#c1').getContext('2d');const g=ctx.createLinearGradient(0,0,0,240);g.addColorStop(0,'#2ef2c455');g.addColorStop(1,'#2ef2c400');
+ charts.push(new Chart(ctx,{type:'line',data:{labels:days.map(d=>d.toLocaleDateString(lang==='ar'?'ar-OM':'en-GB',{weekday:'short'})),datasets:[{data:sums,borderColor:'#2ef2c4',backgroundColor:g,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#2ef2c4'}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}}));
+ const cats=['wash','polish','ceramic','ppf'];const cnt=cats.map(c=>db.all('bookings').filter(b=>db.get('packages',b.pkg)?.cat===c).length);
+ charts.push(new Chart($('#c2'),{type:'doughnut',data:{labels:cats.map(t),datasets:[{data:cnt,backgroundColor:['#2ef2c4','#18a7ff','#ffb547','#a78bfa'],borderWidth:0}]},options:{maintainAspectRatio:false,cutout:'70%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,usePointStyle:true}}}}}))};
+
+function bookTable(rows,mini){if(!rows.length)return emptyH();
+ return`<div class="tbl"><table><thead><tr><th>${t('plate')}</th><th>${t('customer')}</th><th class="hide-m">${t('pkg')}</th>${mini?'':`<th class="hide-m">${t('worker')}</th><th class="hide-m">${t('time')}</th>`}<th>${t('status')}</th><th>${t('price')}</th>${mini?'':`<th>${t('actions')}</th>`}</tr></thead><tbody>${rows.map(b=>`<tr><td>${plateH(b.plate)}</td><td>${esc(b.name)}</td><td class="hide-m">${esc(pname(b.pkg))}</td>${mini?'':`<td class="hide-m">${esc(wname(b.worker))}</td><td class="hide-m">${new Date(b.at).toLocaleString(lang==='ar'?'ar-OM':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td>`}<td><span class="tag ${stTag[b.status]}">${t(b.status)}</span></td><td style="white-space:nowrap">${b.sub?`<span class="tag g">${t('fromSub')}</span>`:money(b.price)}</td>${mini?'':`<td style="white-space:nowrap"><button class="btn sm" title="${t('edit')}" onclick="bookForm('${b.id}')">✎</button> <button class="btn sm" title="${t('print')}" onclick="printReceipt('${b.id}')">⎙</button> <button class="btn sm d" title="${t('del')}" onclick="delRow('bookings','${b.id}')">✕</button></td>`}</tr>`).join('')}</tbody></table></div>`}
+
+let bq='',bs='all';
+V.book=()=>head(t('book'),db.all('bookings').length+' '+t('book'),`<input id="bq" placeholder="${t('search')}" value="${esc(bq)}"><select id="bs"><option value="all">${t('all')}</option>${['received','washing','ready','delivered'].map(s=>`<option value="${s}" ${bs===s?'selected':''}>${t(s)}</option>`).join('')}</select><button class="btn p" onclick="bookForm()">+ ${t('newBook')}</button>`)+`<div class="card" id="bt"></div>`;
+A.book=()=>{const r=()=>{const q=bq.trim().toLowerCase();$('#bt').innerHTML=bookTable(db.all('bookings').filter(b=>(bs==='all'||b.status===bs)&&(!q||(b.plate+b.name+b.phone).toLowerCase().includes(q))).slice(0,60))};r();
+ $('#bq').oninput=e=>{bq=e.target.value;r()};$('#bs').onchange=e=>{bs=e.target.value;r()}};
+
+function bookForm(id){const b=id?db.get('bookings',id):{plate:'',name:'',phone:'+968 ',car:'',pkg:'p2',worker:'w1',status:'received',method:'cash'};
+ const m=modal(id?t('edit'):t('newBook'),`<label>${t('plate')}</label><input id="f_plate" value="${esc(b.plate)}" placeholder="12345 AB" style="direction:ltr;text-align:start" list="plates"><datalist id="plates">${db.all('customers').map(c=>`<option value="${esc(c.plate)}">`).join('')}</datalist>
+ <div class="row2"><div><label>${t('customer')}</label><input id="f_name" value="${esc(b.name)}"></div><div><label>${t('phone')}</label><input id="f_phone" value="${esc(b.phone)}" style="direction:ltr"></div></div>
+ <label>${t('car')}</label><input id="f_car" value="${esc(b.car)}">
+ <div class="row2"><div><label>${t('pkg')}</label><select id="f_pkg">${db.all('packages').map(p=>`<option value="${p.id}" ${p.id===b.pkg?'selected':''}>${esc(p[lang])} — ${money(p.price)}</option>`).join('')}</select></div><div><label>${t('worker')}</label><select id="f_w">${db.all('workers').map(w=>`<option value="${w.id}" ${w.id===b.worker?'selected':''}>${esc(w.name)}</option>`).join('')}</select></div></div>
+ <div class="row2"><div><label>${t('status')}</label><select id="f_st">${['received','washing','ready','delivered'].map(s=>`<option value="${s}" ${s===b.status?'selected':''}>${t(s)}</option>`).join('')}</select></div><div><label>${t('method')}</label><select id="f_m"><option value="cash">${t('cash')}</option><option value="card" ${b.method==='card'?'selected':''}>${t('card')}</option></select></div></div>
+ <div id="f_subnote" style="margin-top:8px"></div>`,m=>{
+  const v=k=>m.querySelector('#f_'+k).value.trim();
+  if(!v('plate')||!v('name')){m.querySelector(!v('plate')?'#f_plate':'#f_name').focus();toast(t('plate')+' / '+t('customer'));return false}
+  const p=db.get('packages',v('pkg'));const sub=!id&&p.cat==='wash'&&activeSub(v('plate'));
+  const o={plate:v('plate').toUpperCase(),name:v('name'),phone:v('phone'),car:v('car'),pkg:p.id,price:p.price,worker:v('w'),status:v('st'),method:v('m')};
+  if(id)db.update('bookings',id,o);else{o.at=new Date().toISOString();o.sub=!!sub;if(sub)db.update('subs',sub.id,{visits:sub.visits-1});
+   let c=db.all('customers').find(c=>c.plate===o.plate);if(!c)db.insert('customers',{name:o.name,phone:o.phone,plate:o.plate,car:o.car});db.insert('bookings',o)}
+  toast(t('saved'));go(cur)});
+ const pl=m.querySelector('#f_plate');pl.addEventListener('change',()=>{const c=db.all('customers').find(c=>c.plate.toUpperCase()===pl.value.trim().toUpperCase());if(c){m.querySelector('#f_name').value=c.name;m.querySelector('#f_phone').value=c.phone;m.querySelector('#f_car').value=c.car}
+  const s=activeSub(pl.value.trim());m.querySelector('#f_subnote').innerHTML=s?`<span class="tag g">★ ${t('fromSub')}: ${PLANS[s.plan][lang]} · ${s.visits} ${t('visits')}</span>`:''})}
+function activeSub(plate){return db.all('subs').find(s=>s.plate.toUpperCase()===plate.toUpperCase()&&s.visits>0&&new Date(s.exp)>=new Date(new Date().toDateString()))}
+function delRow(tb,id){modal(t('confirmDel'),`<p style="color:var(--mu)">${t('confirmDel')}?</p>`,()=>{db.remove(tb,id);toast(t('deleted'));go(cur)},t('del'))}
+
+V.board=()=>head(t('board'),dateStr(),`<button class="btn p" onclick="bookForm()">+ ${t('newBook')}</button>`)+`<div class="board">${['received','washing','ready','delivered'].map(s=>{const js=db.all('bookings').filter(b=>isToday(b.at)&&b.status===s);
+ return`<div class="col" data-s="${s}"><h4><b><span class="tag ${stTag[s]}">${t(s)}</span></b><span>${js.length}</span></h4>${js.map(b=>`<div class="job" draggable="true" data-id="${b.id}"><div class="r1">${plateH(b.plate)}<b style="font-size:12px">${b.sub?'★':money(b.price)}</b></div><div style="font-weight:700">${esc(b.name)}</div><div class="m">${esc(b.car)} · ${esc(pname(b.pkg))}</div><div class="m">${esc(wname(b.worker))}</div><div class="acts"><button class="btn sm" onclick="notifyPrev('${b.id}')">✉ ${t('notify')}</button>${s!=='delivered'?`<button class="btn sm mb" onclick="moveJob('${b.id}')">→</button>`:''}</div></div>`).join('')||`<div class="empty" style="padding:20px 0;font-size:12px">—</div>`}</div>`}).join('')}</div>`;
+A.board=()=>{let dragId=null;
+ document.querySelectorAll('.job').forEach(j=>{j.addEventListener('dragstart',e=>{dragId=j.dataset.id;j.classList.add('drag');e.dataTransfer.setData('text/plain',dragId)});j.addEventListener('dragend',()=>j.classList.remove('drag'))});
+ document.querySelectorAll('.col').forEach(c=>{c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('over')});c.addEventListener('dragleave',()=>c.classList.remove('over'));
+  c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');const id=e.dataTransfer.getData('text/plain')||dragId;setStatus(id,c.dataset.s)})})};
+function setStatus(id,s){const b=db.get('bookings',id);if(!b||b.status===s)return;db.update('bookings',id,{status:s});toast(t('moved')+' '+t(s));go('board');
+ const el=document.querySelector(`.job[data-id="${id}"]`);if(el)anime({targets:el,scale:[.9,1],boxShadow:['0 0 0 2px #2ef2c4','0 0 0 0 #2ef2c400'],duration:800,easing:'easeOutElastic(1,.6)'});if(s==='ready')setTimeout(()=>notifyPrev(id),400)}
+function moveJob(id){const o=['received','washing','ready','delivered'];const b=db.get('bookings',id);setStatus(id,o[o.indexOf(b.status)+1])}
+function notifyPrev(id){const b=db.get('bookings',id);const tpl=(b.status==='received'||b.status==='washing')?'msgRecv':'msgReady';
+ const msg=t(tpl).replace('{n}',b.name.split(' ')[0]).replace('{p}',b.plate).replace('{k}',pname(b.pkg)).replace('{a}',b.sub?t('fromSub'):money(b.price));
+ modal(t('notify'),`<div class="phone"><div class="wa">● WhatsApp · ${esc(b.phone)}</div><div class="bubble">${esc(msg)}</div></div><p style="color:var(--mu);font-size:12px;margin-top:10px">${t('note')}</p>`,()=>toast(t('sent')),t('send'))}
+
+V.pkgs=()=>head(t('pkgs'),'',`<button class="btn p" onclick="pkgForm()">+ ${t('newPkg')}</button>`)+`<div class="grid pk">${db.all('packages').map(p=>`<div class="card pcard"><div class="im" style="background-image:url(img3.jpg)"></div><div class="bd"><span class="tag ${{wash:'b',polish:'w',ceramic:'g',ppf:'r'}[p.cat]}">${t(p.cat)}</span><h3 style="margin:8px 0 4px">${esc(p[lang])}</h3><div style="display:flex;justify-content:space-between;align-items:end"><div class="pr">${money(p.price)}</div><div style="color:var(--mu);font-size:12px">⏱ ${p.dur} ${t('min')}</div></div><div class="acts" style="display:flex;gap:6px;margin-top:10px"><button class="btn sm" onclick="pkgForm('${p.id}')">${t('edit')}</button><button class="btn sm d" onclick="delRow('packages','${p.id}')">${t('del')}</button></div></div></div>`).join('')||emptyH()}</div>`;
+function pkgForm(id){const p=id?db.get('packages',id):{ar:'',en:'',cat:'wash',price:5,dur:30,img:'photo-1520340356584-f9917d1eea6f'};
+ modal(id?t('edit'):t('newPkg'),`<div class="row2"><div><label>${t('name')} (ع)</label><input id="p_ar" value="${esc(p.ar)}"></div><div><label>${t('name')} (EN)</label><input id="p_en" value="${esc(p.en)}"></div></div><label>${t('cat')}</label><select id="p_cat">${['wash','polish','ceramic','ppf'].map(c=>`<option value="${c}" ${c===p.cat?'selected':''}>${t(c)}</option>`).join('')}</select><div class="row2"><div><label>${t('price')} (${t('cur')})</label><input id="p_pr" type="number" step="0.5" value="${p.price}"></div><div><label>${t('dur')}</label><input id="p_d" type="number" value="${p.dur}"></div></div>`,m=>{
+  const g=k=>m.querySelector('#p_'+k).value.trim();if(!g('ar')){m.querySelector('#p_ar').focus();return false}
+  const o={ar:g('ar'),en:g('en')||g('ar'),cat:g('cat'),price:+g('pr'),dur:+g('d'),img:p.img};id?db.update('packages',id,o):db.insert('packages',o);toast(t('saved'));go('pkgs')})}
+
+V.subs=()=>head(t('subs'),'',`<button class="btn p" onclick="subForm()">+ ${t('newSub')}</button>`)+`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:14px">${Object.entries(PLANS).map(([k,p])=>`<div class="card kpi"><div class="l">${p[lang]}</div><div class="v" style="font-size:20px">${money(p.price)}</div><div class="t">${db.all('subs').filter(s=>s.plan===k).length} ${t('customer')}</div></div>`).join('')}</div>
+<div class="card">${db.all('subs').length?`<div class="tbl"><table><thead><tr><th>${t('customer')}</th><th>${t('plate')}</th><th class="hide-m">${t('plan')}</th><th>${t('visits')}</th><th class="hide-m">${t('expires')}</th><th>${t('actions')}</th></tr></thead><tbody>${db.all('subs').map(s=>{const ex=new Date(s.exp)<new Date(new Date().toDateString());return`<tr><td>${esc(s.name)}</td><td>${plateH(s.plate)}</td><td class="hide-m">${PLANS[s.plan][lang]}</td><td><b>${s.visits}</b> <div style="height:4px;background:var(--ln);border-radius:4px;margin-top:4px;width:70px"><div style="height:4px;border-radius:4px;background:var(--ac);width:${Math.min(100,s.visits/PLANS[s.plan].v*100)}%"></div></div></td><td class="hide-m"><span class="tag ${ex?'r':'g'}">${s.exp}</span></td><td style="white-space:nowrap"><button class="btn sm" ${s.visits<1||ex?'disabled style="opacity:.4"':''} onclick="useVisit('${s.id}')">${t('useVisit')}</button> <button class="btn sm" onclick="renew('${s.id}')">${t('renew')}</button> <button class="btn sm d" onclick="delRow('subs','${s.id}')">✕</button></td></tr>`}).join('')}</tbody></table></div>`:emptyH()}</div>`;
+function useVisit(id){const s=db.get('subs',id);db.update('subs',id,{visits:s.visits-1});const c=db.all('customers').find(c=>c.plate===s.plate)||{};
+ db.insert('bookings',{plate:s.plate,name:s.name,phone:c.phone||'',car:c.car||'',pkg:'p2',price:5,worker:'w1',status:'received',method:'cash',at:new Date().toISOString(),sub:true});toast(t('saved'));go('subs')}
+function renew(id){const s=db.get('subs',id);db.update('subs',id,{visits:s.visits+PLANS[s.plan].v,exp:addD(30)});toast(t('saved'));go('subs')}
+function subForm(){modal(t('newSub'),`<label>${t('customer')}</label><select id="s_c">${db.all('customers').map(c=>`<option value="${c.id}">${esc(c.name)} — ${esc(c.plate)}</option>`).join('')}</select><label>${t('plan')}</label><select id="s_p">${Object.entries(PLANS).map(([k,p])=>`<option value="${k}">${p[lang]} — ${money(p.price)}</option>`).join('')}</select>`,m=>{
+ const c=db.get('customers',m.querySelector('#s_c').value),p=m.querySelector('#s_p').value;db.insert('subs',{cid:c.id,name:c.name,plate:c.plate,plan:p,visits:PLANS[p].v,exp:addD(30)});toast(t('saved'));go('subs')})}
+
+function workerStats(filter){return db.all('workers').map(w=>{const js=db.all('bookings').filter(b=>b.worker===w.id&&filter(b));const s=js.reduce((a,b)=>a+(b.sub?0:+b.price),0);return{...w,jobs:js.length,sales:s,comm:s*w.rate/100}})}
+V.staff=()=>{const ws=workerStats(()=>true);return head(t('staff'),'',`<button class="btn p" onclick="workerForm()">+ ${t('newWorker')}</button>`)+`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${ws.map(w=>`<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2ef2c4,#18a7ff);color:#04130f;font-weight:800">${esc(w.name[0])}</div><div><b>${esc(w.name)}</b><div style="color:var(--mu);font-size:12px">${t('rate')}: ${w.rate}%</div></div></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center"><div><div style="color:var(--mu);font-size:11px">${t('jobs')}</div><b>${w.jobs}</b></div><div><div style="color:var(--mu);font-size:11px">${t('sales')}</div><b>${w.sales.toFixed(1)}</b></div><div><div style="color:var(--mu);font-size:11px">${t('comm')}</div><b style="color:var(--ac)">${w.comm.toFixed(3)}</b></div></div><div style="display:flex;gap:6px;margin-top:12px"><button class="btn sm" onclick="workerForm('${w.id}')">${t('edit')}</button><button class="btn sm d" onclick="delRow('workers','${w.id}')">${t('del')}</button></div></div>`).join('')||emptyH()}</div>`};
+function workerForm(id){const w=id?db.get('workers',id):{name:'',rate:10};modal(id?t('edit'):t('newWorker'),`<label>${t('name')}</label><input id="w_n" value="${esc(w.name)}"><label>${t('rate')}</label><input id="w_r" type="number" value="${w.rate}">`,m=>{const n=m.querySelector('#w_n').value.trim();if(!n)return false;const o={name:n,rate:+m.querySelector('#w_r').value};id?db.update('workers',id,o):db.insert('workers',o);toast(t('saved'));go('staff')})}
+
+V.report=()=>{const tb=db.all('bookings').filter(b=>isToday(b.at));const paid=tb.filter(b=>!b.sub);const tot=paid.reduce((s,b)=>s+ +b.price,0);const cash=paid.filter(b=>b.method==='cash').reduce((s,b)=>s+ +b.price,0);
+ const byP=db.all('packages').map(p=>({n:p[lang],c:tb.filter(b=>b.pkg===p.id).length,s:paid.filter(b=>b.pkg===p.id).reduce((s,b)=>s+ +b.price,0)})).filter(x=>x.c);
+ const ws=workerStats(isToday).filter(w=>w.jobs);
+ return head(t('report'),dateStr(),`<button class="btn p" onclick="printReport()">⎙ ${t('printRep')}</button>`)+`<div class="grid k4">${[[t('total'),money(tot)],[t('cars'),tb.length],[t('cash'),money(cash)],[t('card'),money(tot-cash)]].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v" style="font-size:20px">${k[1]}</div></div>`).join('')}</div>
+ <div class="grid k2" style="margin-top:14px;grid-template-columns:1fr 1fr"><div class="card"><h3>${t('byPkg')}</h3>${byP.length?`<table><tbody>${byP.map(x=>`<tr><td>${esc(x.n)}</td><td>×${x.c}</td><td>${money(x.s)}</td></tr>`).join('')}</tbody></table>`:emptyH()}</div><div class="card"><h3>${t('byWorker')}</h3>${ws.length?`<table><thead><tr><th>${t('worker')}</th><th>${t('jobs')}</th><th>${t('comm')}</th></tr></thead><tbody>${ws.map(w=>`<tr><td>${esc(w.name)}</td><td>${w.jobs}</td><td>${money(w.comm)}</td></tr>`).join('')}</tbody></table>`:emptyH()}</div></div>`};
+
+function printReceipt(id){const b=db.get('bookings',id);$('#receipt').innerHTML=`<div style="max-width:300px;margin:auto;text-align:center;direction:${lang==='ar'?'rtl':'ltr'}"><h2>لمعة · Lamaa</h2><p>${new Date(b.at).toLocaleString()}</p><hr><p>${t('plate')}: <b>${esc(b.plate)}</b></p><p>${esc(b.name)} — ${esc(b.car)}</p><p>${esc(pname(b.pkg))}</p><h3>${b.sub?t('fromSub'):money(b.price)}</h3><p>${t(b.method)}</p><hr><p>${t('thanks')}</p></div>`;window.print()}
+function printReport(){$('#receipt').innerHTML=`<div style="direction:${lang==='ar'?'rtl':'ltr'}">${$('#main').innerHTML}</div>`;window.print()}
+
+// ---------- auth ----------
+function enter(){$('#login').classList.add('hid');$('#app').classList.remove('hid');let p='dash';try{p=localStorage.getItem('lamaa_page')||'dash'}catch(e){}go(PAGES.includes(p)?p:'dash')}
+function logout(){try{sessionStorage.removeItem('lamaa_auth')}catch(e){}$('#app').classList.add('hid');$('#login').classList.remove('hid')}
+$('#lf').addEventListener('submit',e=>{e.preventDefault();if($('#lu').value.trim()==='admin'&&$('#lp').value==='lamaa2026'){try{sessionStorage.setItem('lamaa_auth','1')}catch(e){}enter()}else{toast(t('badLogin'));anime({targets:'#lf',translateX:[-8,8,-4,4,0],duration:400})}});
+db.load();applyStatic();
+let authed=false;try{authed=sessionStorage.getItem('lamaa_auth')==='1'}catch(e){}if(authed)enter();
+</script>
+</body>
+</html>
