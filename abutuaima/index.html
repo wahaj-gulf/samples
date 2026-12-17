@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام أبوطعيمة للأدوات الزراعية</title>
+<meta name="claude:search" content="نظام إدارة متكامل لشركة أدوات زراعية: مخزون متعدد المخازن، نقطة بيع بالفواتير، مشتريات وموردين، عملاء وذمم، وإدارة سيارات التوزيع والموزعين وحمولاتهم. واجهة عربية بلوحة تحكم وتقارير، شبيهة بأنظمة ERP مثل ساب.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0c1a12,#e9f5ee);--em:#00a86b;--pk:light-dark(#ffd6e0,#4a1f2b);--mut:light-dark(#5b6b62,#9fb5a8);--ln:light-dark(#e3ebe6,#173326);--card:light-dark(#f5faf7,#0a2016);--red:#d93a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,sans-serif;font-weight:800;line-height:1.1;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--em);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ln)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);width:100%}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:start}th{font-size:13px;color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--em);color:#fff;padding:18px 16px}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(24px,4vw,38px)}header small{opacity:.85;display:block;font-size:14px}
+nav{background:var(--pk);position:sticky;top:0;z-index:5}
+nav .in{max-width:1240px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav a{flex:none;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.kpi{background:var(--card);border-radius:14px;padding:16px}.kpi b{display:block;font-size:30px;font-family:'Schibsted Grotesk',Cairo;font-weight:800}.kpi span{color:var(--mut);font-size:14px}
+.kpi.hot{background:var(--em);color:#fff}.kpi.hot span{color:#e6fff3}
+.box{background:var(--card);border-radius:14px;padding:16px;margin-top:16px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--pk)}
+.badge.low{background:var(--red);color:#fff}.badge.ok{background:var(--em);color:#fff}
+.bar{height:10px;border-radius:99px;background:var(--em)}
+label{font-size:13px;color:var(--mut);display:block}label>*{margin-top:4px}
+.f{flex:1 1 160px}
+.note{font-size:13px;color:var(--mut)}
+dialog{border:0;border-radius:16px;padding:20px;max-width:560px;width:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.pos{display:grid;gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:860px){.pos{grid-template-columns:minmax(0,1fr)}}
+.prods{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.prods button{height:auto;min-height:84px;padding:10px;background:var(--card);color:var(--ink);text-align:start;border:1.5px solid var(--ln);font-weight:600}
+.prods button small{display:block;color:var(--em);font-weight:800}
+.tot{font-size:34px;font-weight:800;font-family:'Schibsted Grotesk',Cairo}
+.toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;display:none;z-index:9}
+#inv{background:#fff;color:#000;padding:16px;border-radius:12px;font-size:14px}
+</style>
+<header><div class="in"><div><h1>شركة أبوطعيمة للأدوات الزراعية</h1><small>نظام إدارة المخازن والمحل والتوزيع</small></div><div class="row" style="margin:0"><select id="br" aria-label="الفرع الحالي" style="width:auto"></select></div></div></header>
+<nav><div class="in" id="nav"></div></nav>
+<main>
+<p class="note">بيانات تجريبية للعرض — تقدر تمسحها وتبدأ ببياناتك من «الإعدادات».</p>
+
+<section id="dash">
+<h2 style="font-size:32px" id="dHead"></h2>
+<div class="grid" style="margin-top:16px" id="kpis"></div>
+<div class="grid">
+<div class="box"><h3>مبيعات آخر 7 أيام</h3><div id="d7" style="margin-top:12px"></div></div>
+<div class="box"><h3>أصناف تحت الحد الأدنى</h3><div id="dLow" style="margin-top:12px"></div></div>
+<div class="box"><h3>السيارات على الطريق</h3><div id="dCars" style="margin-top:12px"></div></div>
+</div>
+</section>
+
+<section id="pos">
+<div class="pos">
+<div><div class="row"><input id="pq" placeholder="ابحث بالاسم أو الباركود…" aria-label="بحث الأصناف"></div><div class="prods" id="pGrid"></div></div>
+<div class="box" style="margin:0">
+<h3>الفاتورة</h3>
+<div class="row"><label class="f">العميل<select id="pCus"></select></label><label class="f">الدفع<select id="pPay"><option value="cash">نقدي</option><option value="card">بطاقة</option><option value="credit">آجل (ذمة)</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>الصنف</th><th>كمية</th><th>المجموع</th><th></th></tr></thead><tbody id="cart"></tbody></table></div>
+<div class="row"><label class="f">خصم (ر.ع)<input id="pDis" type="number" min="0" step="0.1" value="0"></label></div>
+<p class="note">الضريبة 5% (ضريبة القيمة المضافة في عُمان)</p>
+<div class="tot" id="pTot">0.000 ر.ع</div>
+<div class="row"><button id="pDo">إتمام البيع</button><button class="ghost" id="pClr">تفريغ</button></div>
+</div></div>
+</section>
+
+<section id="items">
+<div class="row"><input class="f" id="iq" placeholder="بحث في الأصناف…" aria-label="بحث"><select id="iCat" style="width:auto" aria-label="الفئة"></select><button id="iAdd">+ صنف جديد</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>الكود</th><th>الصنف</th><th>الفئة</th><th>سعر الشراء</th><th>سعر البيع</th><th>الرصيد الكلي</th><th>التوزيع</th><th></th></tr></thead><tbody id="iT"></tbody></table></div>
+</section>
+
+<section id="stock">
+<h2>المخازن وحركة المخزون</h2>
+<div class="grid" style="margin-top:14px" id="whs"></div>
+<div class="box"><h3>تحويل بين المخازن / تحميل سيارة</h3>
+<div class="row"><label class="f">الصنف<select id="tIt"></select></label><label class="f">من<select id="tFr"></select></label><label class="f">إلى<select id="tTo"></select></label><label style="flex:0 1 110px">الكمية<input id="tQ" type="number" min="1" value="1"></label><button id="tDo">تحويل</button></div></div>
+<div class="box"><h3>تسوية جرد</h3>
+<div class="row"><label class="f">الصنف<select id="aIt"></select></label><label class="f">المخزن<select id="aWh"></select></label><label style="flex:0 1 130px">الرصيد الفعلي<input id="aQ" type="number" min="0" value="0"></label><button id="aDo">حفظ التسوية</button></div></div>
+<div class="box"><h3>سجل الحركات</h3><div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>النوع</th><th>الصنف</th><th>الكمية</th><th>من</th><th>إلى</th></tr></thead><tbody id="mvT"></tbody></table></div></div>
+</section>
+
+<section id="buy">
+<h2>المشتريات</h2>
+<div class="box"><div class="row"><label class="f">المورد<select id="bSup"></select></label><label class="f">الصنف<select id="bIt"></select></label><label class="f">إلى مخزن<select id="bWh"></select></label><label style="flex:0 1 110px">الكمية<input id="bQ" type="number" min="1" value="10"></label><label style="flex:0 1 130px">سعر الوحدة<input id="bP" type="number" min="0" step="0.001"></label><button id="bDo">استلام شحنة</button></div></div>
+<div class="box"><div class="scroll"><table class="stack"><thead><tr><th>رقم</th><th>التاريخ</th><th>المورد</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody id="bT"></tbody></table></div></div>
+</section>
+
+<section id="cars">
+<h2>السيارات والموزعين</h2>
+<div class="row"><button id="cAdd">+ سيارة / موزع</button><button class="ghost" id="dAdd">+ طلبية توصيل</button></div>
+<div class="grid" id="carG"></div>
+<div class="box"><h3>طلبيات التوصيل</h3><div class="scroll"><table class="stack"><thead><tr><th>رقم</th><th>العميل</th><th>المنطقة</th><th>السيارة</th><th>القيمة</th><th>الحالة</th><th></th></tr></thead><tbody id="dlT"></tbody></table></div></div>
+</section>
+
+<section id="cust">
+<h2>العملاء والذمم</h2>
+<div class="row"><button id="cuAdd">+ عميل</button><button class="ghost" id="cuPay">تسجيل دفعة</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>العميل</th><th>الهاتف</th><th>المنطقة</th><th>عدد الفواتير</th><th>إجمالي المشتريات</th><th>الرصيد المستحق</th></tr></thead><tbody id="cuT"></tbody></table></div>
+<h2 style="margin-top:28px">الموردون</h2>
+<div class="row"><button class="ghost" id="suAdd">+ مورد</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>المورد</th><th>الهاتف</th><th>الدولة</th><th>إجمالي المشتريات</th></tr></thead><tbody id="suT"></tbody></table></div>
+</section>
+
+<section id="rep">
+<h2>التقارير</h2>
+<div class="row"><label class="f">من<input type="date" id="rF"></label><label class="f">إلى<input type="date" id="rT"></label><button id="rDo">عرض</button></div>
+<div class="grid" id="rK"></div>
+<div class="grid"><div class="box"><h3>الأكثر مبيعاً</h3><div id="rTop" style="margin-top:12px"></div></div><div class="box"><h3>المبيعات حسب الفئة</h3><div id="rCat" style="margin-top:12px"></div></div><div class="box"><h3>المبيعات حسب الموزع</h3><div id="rCar" style="margin-top:12px"></div></div></div>
+<div class="box"><h3>الفواتير</h3><div class="scroll"><table class="stack"><thead><tr><th>رقم</th><th>التاريخ</th><th>العميل</th><th>الدفع</th><th>الإجمالي</th><th></th></tr></thead><tbody id="sT"></tbody></table></div></div>
+</section>
+
+<section id="set">
+<h2>الإعدادات</h2>
+<div class="box"><p>البيانات محفوظة في هذا المتصفح فقط. انسخ نسخة احتياطية بانتظام.</p>
+<div class="row"><button id="bk">نسخ النسخة الاحتياطية</button><button class="ghost" id="rs">استرجاع من نص</button><button class="ghost" id="wipe" style="color:var(--red)">مسح كل البيانات</button><button class="ghost" id="demo">إعادة البيانات التجريبية</button></div>
+<textarea id="bkT" rows="5" style="width:100%;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);font:13px monospace;padding:10px" aria-label="النسخة الاحتياطية"></textarea></div>
+</section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="dlgF"><h3 id="dlgH" style="margin-bottom:12px"></h3><div id="dlgB"></div><div class="row"><button id="dlgOk" value="ok">حفظ</button><button class="ghost" value="cancel" formnovalidate>إلغاء</button></div></form></dialog>
+<dialog id="invD"><div id="inv"></div><div class="row"><button id="invCp">نسخ الفاتورة</button><button class="ghost" onclick="invD.close()">إغلاق</button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const K='abutuaima_v2',$=i=>document.getElementById(i),VAT=.05;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const om=n=>(+n||0).toFixed(3)+' ر.ع';
+const day=(d=new Date())=>{const z=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',2600)};
+let D;
+function demo(){
+ const cats=['أدوات يدوية','ري وتنقيط','أسمدة','بذور','مبيدات','معدات آلية','قطع غيار'];
+ const raw=[['مجرفة فولاذ','أدوات يدوية',1.8,3.5],['مقص تقليم احترافي','أدوات يدوية',2.4,4.9],['منجل يدوي','أدوات يدوية',1.1,2.5],['خرطوم ري 25م','ري وتنقيط',4.5,8.5],['أنبوب تنقيط 16مم (لفة)','ري وتنقيط',9,16],['رشاش دوار','ري وتنقيط',.9,2],['مضخة مياه 1 حصان','معدات آلية',38,59],['سماد NPK 20-20-20 (25كغ)','أسمدة',7.5,12],['سماد عضوي (40كغ)','أسمدة',2.2,4],['بذور طماطم هجين','بذور',1.5,3],['بذور خيار','بذور',1.2,2.5],['مبيد حشري 1لتر','مبيدات',3.2,6],['مرشة ظهرية 16لتر','معدات آلية',8,14.5],['ماكينة قص عشب','معدات آلية',45,72],['شفرة ماكينة قص','قطع غيار',2,4.2],['فلتر مضخة','قطع غيار',1.4,3]];
+ const wh=[{id:'w1',n:'المستودع الرئيسي – بركاء'},{id:'w2',n:'الفرع الرئيسي – بركاء'}];
+ const cars=[{id:'c1',n:'سيارة 1 – بيك أب',plate:'12345 أ ب',drv:'سالم البلوشي',ph:'9123 4567',area:'الباطنة'},{id:'c2',n:'سيارة 2 – ديانا',plate:'67890 ر ع',drv:'خالد الحارثي',ph:'9234 5678',area:'الداخلية'}];
+ const items=raw.map((r,i)=>({id:'i'+(i+1),code:'AT-'+(1001+i),n:r[0],cat:r[1],cost:r[2],price:r[3],min:8,q:{w1:20+((i*7)%40),w2:4+((i*3)%14),c1:i%3?3:0,c2:i%4?2:0}}));
+ const cus=[{id:'u0',n:'عميل نقدي',ph:'',area:'',bal:0},{id:'u1',n:'مزرعة الخضراء',ph:'9911 2233',area:'صحم',bal:0},{id:'u2',n:'مشاتل النخيل',ph:'9822 3344',area:'بركاء',bal:0},{id:'u3',n:'مزارع الوادي',ph:'9733 4455',area:'نزوى',bal:0}];
+ const sup=[{id:'s1',n:'المورد الزراعي الخليجي',ph:'2412 3456',co:'الإمارات'},{id:'s2',n:'مصنع الأسمدة الوطني',ph:'2655 6677',co:'عُمان'}];
+ D={cats,wh,cars,items,cus,sup,sales:[],buys:[],mv:[],dl:[],seq:{s:1000,b:500,d:100}};
+ for(let k=0;k<26;k++){const dt=new Date();dt.setDate(dt.getDate()-(k%7));const it=items[(k*5)%items.length],q=1+k%4,cu=cus[k%4],car=k%3?null:cars[k%2].id;
+  const sub=it.price*q,tot=+(sub*1.05).toFixed(3);D.sales.push({no:++D.seq.s,d:day(dt),cus:cu.id,pay:cu.id==='u0'?'cash':(k%2?'credit':'card'),lines:[{id:it.id,n:it.n,q,p:it.price}],dis:0,tot,car});if(cu.id!=='u0'&&k%2)cu.bal+=tot}
+ D.dl=[{no:++D.seq.d,cus:'u1',area:'صحم',car:'c1',val:86.5,st:'في الطريق'},{no:++D.seq.d,cus:'u3',area:'نزوى',car:'c2',val:142,st:'قيد التحميل'},{no:++D.seq.d,cus:'u2',area:'بركاء',car:'c1',val:38.2,st:'تم التسليم'}];
+}
+function load(){try{D=JSON.parse(localStorage.getItem(K))}catch(e){}if(!D||!D.items)demo()}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+load();
+const locs=()=>[...D.wh,...D.cars];
+const lName=id=>locs().find(x=>x.id===id)?.n||'—';
+const tq=it=>Object.values(it.q).reduce((a,b)=>a+(+b||0),0);
+const opt=(arr,v='id',l='n')=>arr.map(x=>`<option value="${esc(x[v])}">${esc(x[l])}</option>`).join('');
+const bars=(rows)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(r=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${esc(r[0])}</span><b>${esc(r[2]??r[1])}</b></div><div class="bar" style="width:${r[1]/m*100}%"></div></div>`).join(''):'<p class="note">لا توجد بيانات</p>'};
+
+const tabs=[['dash','لوحة التحكم'],['pos','نقطة البيع'],['items','الأصناف'],['stock','المخازن'],['buy','المشتريات'],['cars','السيارات والموزعين'],['cust','العملاء والموردين'],['rep','التقارير'],['set','الإعدادات']];
+$('nav').innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-t="${t[0]}">${t[1]}</a>`).join('');
+function route(){const h=location.hash.slice(1),t=tabs.some(x=>x[0]===h)?h:'dash';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));render()}
+addEventListener('hashchange',route);
+
+function selects(){
+ $('br').innerHTML=opt(D.wh);$('pCus').innerHTML=opt(D.cus);
+ $('iCat').innerHTML='<option value="">كل الفئات</option>'+D.cats.map(c=>`<option>${esc(c)}</option>`).join('');
+ const io=opt(D.items);['tIt','aIt','bIt'].forEach(i=>{const v=$(i).value;$(i).innerHTML=io;if(v)$(i).value=v});
+ const lo=opt(locs());['tFr','tTo','aWh'].forEach(i=>{const v=$(i).value;$(i).innerHTML=lo;if(v)$(i).value=v});
+ $('bWh').innerHTML=opt(D.wh);$('bSup').innerHTML=opt(D.sup);
+}
+function render(){selects();dash();posGrid();cartR();itemsR();stockR();buyR();carsR();custR();repR()}
+
+function dash(){
+ const td=day(),ts=D.sales.filter(s=>s.d===td),tot=ts.reduce((a,s)=>a+s.tot,0);
+ const low=D.items.filter(i=>tq(i)<=i.min),val=D.items.reduce((a,i)=>a+tq(i)*i.cost,0),debt=D.cus.reduce((a,c)=>a+c.bal,0);
+ $('dHead').textContent=low.length?`${low.length} أصناف تحتاج إعادة طلب — ومبيعات اليوم ${om(tot)}`:`مبيعات اليوم ${om(tot)}`;
+ $('kpis').innerHTML=[['مبيعات اليوم',om(tot),1],['فواتير اليوم',ts.length],['قيمة المخزون (بسعر الشراء)',om(val)],['ذمم العملاء',om(debt)],['أصناف ناقصة',low.length]].map(k=>`<div class="kpi ${k[2]?'hot':''}"><span>${k[0]}</span><b>${esc(k[1])}</b></div>`).join('');
+ const r=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const ds=day(d),v=D.sales.filter(s=>s.d===ds).reduce((a,s)=>a+s.tot,0);r.push([d.toLocaleDateString('ar-OM',{weekday:'long'}),v,om(v)])}
+ $('d7').innerHTML=bars(r);
+ $('dLow').innerHTML=low.length?low.map(i=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ln)"><span>${esc(i.n)}</span><span class="badge low">${tq(i)}</span></div>`).join(''):'<p class="note">كل الأصناف فوق الحد الأدنى</p>';
+ $('dCars').innerHTML=D.cars.map(c=>{const n=D.dl.filter(x=>x.car===c.id&&x.st!=='تم التسليم').length;return`<div style="padding:6px 0;border-bottom:1px solid var(--ln)"><b>${esc(c.n)}</b><div class="note">${esc(c.drv)} · ${esc(c.area)} · ${n} طلبيات مفتوحة</div></div>`}).join('');
+}
+
+let cart=[];
+function posGrid(){const q=$('pq').value.trim(),w=$('br').value;
+ $('pGrid').innerHTML=D.items.filter(i=>!q||i.n.includes(q)||i.code.includes(q)).map(i=>`<button data-a="${esc(i.id)}">${esc(i.n)}<small>${om(i.price)}</small><span class="note">متوفر: ${i.q[w]||0}</span></button>`).join('')}
+function cartR(){
+ $('cart').innerHTML=cart.map((l,k)=>`<tr><td>${esc(l.n)}</td><td><input type="number" min="1" value="${l.q}" data-q="${k}" style="width:70px" aria-label="الكمية"></td><td>${om(l.q*l.p)}</td><td><button class="ghost" data-x="${k}" aria-label="حذف">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="note">اضغط على صنف لإضافته</td></tr>';
+ $('pTot').textContent=om(ctot())}
+function ctot(){const s=cart.reduce((a,l)=>a+l.q*l.p,0)-(+$('pDis').value||0);return Math.max(0,s)*(1+VAT)}
+$('pGrid').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const it=D.items.find(i=>i.id===b.dataset.a),l=cart.find(x=>x.id===it.id);if(l)l.q++;else cart.push({id:it.id,n:it.n,q:1,p:it.price});cartR()};
+$('cart').oninput=e=>{const k=e.target.dataset.q;if(k!=null){cart[k].q=Math.max(1,+e.target.value||1);$('pTot').textContent=om(ctot())}};
+$('cart').onclick=e=>{const k=e.target.dataset.x;if(k!=null){cart.splice(k,1);cartR()}};
+$('pq').oninput=posGrid;$('pDis').oninput=cartR;$('br').onchange=posGrid;$('pClr').onclick=()=>{cart=[];cartR()};
+$('pDo').onclick=()=>{if(!cart.length)return toast('الفاتورة فارغة');const w=$('br').value,cu=$('pCus').value,pay=$('pPay').value;
+ for(const l of cart){const it=D.items.find(i=>i.id===l.id);if((it.q[w]||0)<l.q)return toast(`الكمية غير كافية من ${it.n} في ${lName(w)}`)}
+ if(pay==='credit'&&cu==='u0')return toast('اختر عميلاً مسجلاً للبيع الآجل');
+ const tot=+ctot().toFixed(3),s={no:++D.seq.s,d:day(),cus:cu,pay,lines:cart.map(l=>({...l})),dis:+$('pDis').value||0,tot,wh:w};
+ cart.forEach(l=>{const it=D.items.find(i=>i.id===l.id);it.q[w]-=l.q;D.mv.unshift({d:day(),t:'بيع #'+s.no,it:it.n,q:-l.q,fr:lName(w),to:'عميل'})});
+ if(pay==='credit')D.cus.find(c=>c.id===cu).bal+=tot;
+ D.sales.unshift(s);cart=[];$('pDis').value=0;save();render();showInv(s)};
+function showInv(s){const c=D.cus.find(x=>x.id===s.cus),sub=s.lines.reduce((a,l)=>a+l.q*l.p,0)-s.dis;
+ $('inv').innerHTML=`<h3>شركة أبوطعيمة للأدوات الزراعية</h3><p>فاتورة ضريبية رقم ${s.no} — ${esc(s.d)}<br>العميل: ${esc(c?.n)}</p><table><tr><th>الصنف</th><th>كمية</th><th>سعر</th><th>مجموع</th></tr>${s.lines.map(l=>`<tr><td>${esc(l.n)}</td><td>${l.q}</td><td>${l.p.toFixed(3)}</td><td>${(l.q*l.p).toFixed(3)}</td></tr>`).join('')}</table><p>الخصم: ${om(s.dis)}<br>الضريبة 5%: ${om(sub*VAT)}<br><b>الإجمالي: ${om(s.tot)}</b></p>`;
+ $('invD').showModal()}
+$('invCp').onclick=()=>navigator.clipboard.writeText($('inv').innerText).then(()=>toast('تم النسخ'),()=>toast('تعذر النسخ'));
+
+function itemsR(){const q=$('iq').value.trim(),c=$('iCat').value;
+ $('iT').innerHTML=D.items.filter(i=>(!q||i.n.includes(q)||i.code.includes(q))&&(!c||i.cat===c)).map(i=>{const t=tq(i);return`<tr><td>${esc(i.code)}</td><td><b>${esc(i.n)}</b></td><td>${esc(i.cat)}</td><td>${om(i.cost)}</td><td>${om(i.price)}</td><td><span class="badge ${t<=i.min?'low':'ok'}">${t}</span></td><td class="note">${locs().map(l=>`${esc(l.n.split(' –')[0])}: ${i.q[l.id]||0}`).join(' · ')}</td><td><button class="ghost" data-e="${esc(i.id)}">تعديل</button></td></tr>`}).join('')}
+$('iq').oninput=itemsR;$('iCat').onchange=itemsR;
+$('iT').onclick=e=>{const id=e.target.dataset.e;if(id)itemForm(D.items.find(i=>i.id===id))};
+$('iAdd').onclick=()=>itemForm();
+function form(h,fields,cb){$('dlgH').textContent=h;$('dlgB').innerHTML=fields.map(f=>`<label style="margin-bottom:10px">${f[1]}${f[2]==='sel'?`<select id="f_${f[0]}">${f[3]}</select>`:`<input id="f_${f[0]}" type="${f[2]||'text'}" step="any" value="${esc(f[3]??'')}" ${f[4]?'required':''}>`}</label>`).join('');
+ fields.forEach(f=>{if(f[2]==='sel'&&f[4])$('f_'+f[0]).value=f[4]});
+ $('dlg').onclose=()=>{if($('dlg').returnValue==='ok'){const v={};fields.forEach(f=>v[f[0]]=$('f_'+f[0]).value);cb(v);save();render()}};$('dlg').returnValue='';$('dlg').showModal()}
+function itemForm(it){form(it?'تعديل صنف':'صنف جديد',[['n','اسم الصنف','text',it?.n,1],['code','الكود / الباركود','text',it?.code||'AT-'+(1001+D.items.length)],['cat','الفئة','sel',D.cats.map(c=>`<option>${esc(c)}</option>`).join(''),it?.cat],['cost','سعر الشراء','number',it?.cost??0],['price','سعر البيع','number',it?.price??0],['min','الحد الأدنى للتنبيه','number',it?.min??5]],v=>{const o=it||{id:'i'+Date.now(),q:{}};Object.assign(o,{n:v.n,code:v.code,cat:v.cat,cost:+v.cost,price:+v.price,min:+v.min});if(!it)D.items.push(o);toast('تم الحفظ')})}
+
+function stockR(){
+ $('whs').innerHTML=locs().map(l=>{const n=D.items.reduce((a,i)=>a+(i.q[l.id]||0),0),v=D.items.reduce((a,i)=>a+(i.q[l.id]||0)*i.cost,0);return`<div class="kpi"><span>${esc(l.n)}</span><b>${n}</b><span>قطعة · ${om(v)}</span></div>`}).join('');
+ $('mvT').innerHTML=D.mv.slice(0,60).map(m=>`<tr><td>${esc(m.d)}</td><td>${esc(m.t)}</td><td>${esc(m.it)}</td><td>${m.q}</td><td>${esc(m.fr)}</td><td>${esc(m.to)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">لا توجد حركات بعد</td></tr>'}
+$('tDo').onclick=()=>{const it=D.items.find(i=>i.id===$('tIt').value),f=$('tFr').value,t=$('tTo').value,q=+$('tQ').value;
+ if(f===t)return toast('اختر مخزنين مختلفين');if(!(q>0)||(it.q[f]||0)<q)return toast('الكمية غير متوفرة');
+ it.q[f]-=q;it.q[t]=(it.q[t]||0)+q;D.mv.unshift({d:day(),t:D.cars.some(c=>c.id===t)?'تحميل سيارة':'تحويل',it:it.n,q,fr:lName(f),to:lName(t)});save();render();toast('تم التحويل')};
+$('aDo').onclick=()=>{const it=D.items.find(i=>i.id===$('aIt').value),w=$('aWh').value,q=+$('aQ').value,df=q-(it.q[w]||0);it.q[w]=q;D.mv.unshift({d:day(),t:'تسوية جرد',it:it.n,q:df,fr:lName(w),to:'—'});save();render();toast('تمت التسوية')};
+
+function buyR(){const it=D.items.find(i=>i.id===$('bIt').value);if(it&&!$('bP').value)$('bP').value=it.cost;
+ $('bT').innerHTML=D.buys.map(b=>`<tr><td>${b.no}</td><td>${esc(b.d)}</td><td>${esc(D.sup.find(s=>s.id===b.sup)?.n)}</td><td>${esc(b.n)}</td><td>${b.q}</td><td>${om(b.q*b.p)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">لا توجد مشتريات بعد</td></tr>'}
+$('bIt').onchange=()=>{$('bP').value=D.items.find(i=>i.id===$('bIt').value).cost};
+$('bDo').onclick=()=>{const it=D.items.find(i=>i.id===$('bIt').value),w=$('bWh').value,q=+$('bQ').value,p=+$('bP').value;if(!(q>0))return toast('أدخل الكمية');
+ const old=tq(it);it.cost=+((old*it.cost+q*p)/(old+q)).toFixed(3);it.q[w]=(it.q[w]||0)+q;
+ D.buys.unshift({no:++D.seq.b,d:day(),sup:$('bSup').value,n:it.n,q,p});D.mv.unshift({d:day(),t:'استلام مشتريات',it:it.n,q,fr:'مورد',to:lName(w)});save();render();toast('تم الاستلام وتحديث متوسط التكلفة')};
+
+function carsR(){
+ $('carG').innerHTML=D.cars.map(c=>{const load=D.items.filter(i=>(i.q[c.id]||0)>0),v=load.reduce((a,i)=>a+i.q[c.id]*i.price,0),sold=D.sales.filter(s=>s.car===c.id||s.wh===c.id).reduce((a,s)=>a+s.tot,0);
+  return`<div class="box"><h3>${esc(c.n)}</h3><p class="note">اللوحة: ${esc(c.plate)} · الموزع: ${esc(c.drv)} · ${esc(c.ph)} · خط السير: ${esc(c.area)}</p><div class="grid" style="margin:10px 0"><div class="kpi"><span>قيمة الحمولة</span><b style="font-size:22px">${om(v)}</b></div><div class="kpi"><span>مبيعات الموزع</span><b style="font-size:22px">${om(sold)}</b></div></div><div class="note">${load.map(i=>`${esc(i.n)} (${i.q[c.id]})`).join('، ')||'السيارة فارغة'}</div></div>`}).join('');
+ const st=['قيد التحميل','في الطريق','تم التسليم'];
+ $('dlT').innerHTML=D.dl.map((x,k)=>`<tr><td>${x.no}</td><td>${esc(D.cus.find(c=>c.id===x.cus)?.n)}</td><td>${esc(x.area)}</td><td>${esc(lName(x.car))}</td><td>${om(x.val)}</td><td><span class="badge ${x.st==='تم التسليم'?'ok':''}">${esc(x.st)}</span></td><td>${x.st!=='تم التسليم'?`<button class="ghost" data-n="${k}">${st[st.indexOf(x.st)+1]}</button>`:''}</td></tr>`).join('')}
+$('dlT').onclick=e=>{const k=e.target.dataset.n;if(k==null)return;const st=['قيد التحميل','في الطريق','تم التسليم'],x=D.dl[k];x.st=st[st.indexOf(x.st)+1];save();render()};
+$('cAdd').onclick=()=>form('سيارة / موزع جديد',[['n','اسم السيارة','text','',1],['plate','رقم اللوحة'],['drv','اسم الموزع','text','',1],['ph','هاتف الموزع'],['area','خط السير / المنطقة']],v=>{D.cars.push({id:'c'+Date.now(),...v});toast('تمت إضافة السيارة')});
+$('dAdd').onclick=()=>form('طلبية توصيل',[['cus','العميل','sel',opt(D.cus.slice(1))],['area','المنطقة'],['car','السيارة','sel',opt(D.cars)],['val','قيمة الطلبية','number',0]],v=>{D.dl.unshift({no:++D.seq.d,cus:v.cus,area:v.area,car:v.car,val:+v.val,st:'قيد التحميل'});toast('تمت إضافة الطلبية')});
+
+function custR(){
+ $('cuT').innerHTML=D.cus.map(c=>{const ss=D.sales.filter(s=>s.cus===c.id);return`<tr><td><b>${esc(c.n)}</b></td><td>${esc(c.ph)}</td><td>${esc(c.area)}</td><td>${ss.length}</td><td>${om(ss.reduce((a,s)=>a+s.tot,0))}</td><td>${c.bal>0?`<span class="badge low">${om(c.bal)}</span>`:om(0)}</td></tr>`}).join('');
+ $('suT').innerHTML=D.sup.map(s=>`<tr><td><b>${esc(s.n)}</b></td><td>${esc(s.ph)}</td><td>${esc(s.co)}</td><td>${om(D.buys.filter(b=>b.sup===s.id).reduce((a,b)=>a+b.q*b.p,0))}</td></tr>`).join('')}
+$('cuAdd').onclick=()=>form('عميل جديد',[['n','اسم العميل','text','',1],['ph','الهاتف'],['area','المنطقة']],v=>{D.cus.push({id:'u'+Date.now(),bal:0,...v});toast('تمت الإضافة')});
+$('suAdd').onclick=()=>form('مورد جديد',[['n','اسم المورد','text','',1],['ph','الهاتف'],['co','الدولة']],v=>{D.sup.push({id:'s'+Date.now(),...v});toast('تمت الإضافة')});
+$('cuPay').onclick=()=>form('تسجيل دفعة من عميل',[['cus','العميل','sel',opt(D.cus.filter(c=>c.bal>0))],['amt','المبلغ','number',0]],v=>{const c=D.cus.find(x=>x.id===v.cus);if(c){c.bal=Math.max(0,c.bal-(+v.amt||0));toast('تم تسجيل الدفعة')}});
+
+function repR(){if(!$('rF').value){const d=new Date();d.setDate(d.getDate()-30);$('rF').value=day(d);$('rT').value=day()}
+ const S=D.sales.filter(s=>s.d>=$('rF').value&&s.d<=$('rT').value);let rev=0,cost=0;const top={},cat={},car={};
+ S.forEach(s=>{rev+=s.tot;s.lines.forEach(l=>{const it=D.items.find(i=>i.id===l.id);cost+=(it?.cost||0)*l.q;top[l.n]=(top[l.n]||0)+l.q;const c=it?.cat||'أخرى';cat[c]=(cat[c]||0)+l.q*l.p});const k=s.car||s.wh;if(D.cars.some(c=>c.id===k))car[lName(k)]=(car[lName(k)]||0)+s.tot});
+ const net=rev/(1+VAT);
+ $('rK').innerHTML=[['الإيرادات (شامل الضريبة)',om(rev)],['تكلفة البضاعة',om(cost)],['مجمل الربح',om(net-cost)],['عدد الفواتير',S.length]].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+ const srt=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $('rTop').innerHTML=bars(srt(top).map(r=>[r[0],r[1],r[1]+' قطعة']));$('rCat').innerHTML=bars(srt(cat).map(r=>[r[0],r[1],om(r[1])]));$('rCar').innerHTML=bars(srt(car).map(r=>[r[0],r[1],om(r[1])]));
+ $('sT').innerHTML=S.slice(0,80).map(s=>`<tr><td>${s.no}</td><td>${esc(s.d)}</td><td>${esc(D.cus.find(c=>c.id===s.cus)?.n)}</td><td>${{cash:'نقدي',card:'بطاقة',credit:'آجل'}[s.pay]}</td><td>${om(s.tot)}</td><td><button class="ghost" data-v="${s.no}">عرض</button></td></tr>`).join('')}
+$('rDo').onclick=repR;$('sT').onclick=e=>{const n=+e.target.dataset.v;if(n)showInv(D.sales.find(s=>s.no===n))};
+
+$('bk').onclick=()=>{const t=JSON.stringify(D);$('bkT').value=t;navigator.clipboard.writeText(t).then(()=>toast('تم نسخ النسخة الاحتياطية'),()=>toast('النص جاهز في المربع'))};
+$('rs').onclick=()=>{try{const x=JSON.parse($('bkT').value);if(!x.items)throw 0;D=x;save();render();toast('تم الاسترجاع')}catch(e){toast('النص غير صالح')}};
+$('wipe').onclick=()=>{if($('wipe').dataset.c){D={cats:D.cats,wh:D.wh,cars:[],items:[],cus:[{id:'u0',n:'عميل نقدي',bal:0}],sup:[],sales:[],buys:[],mv:[],dl:[],seq:{s:1000,b:500,d:100}};save();render();$('wipe').textContent='مسح كل البيانات';delete $('wipe').dataset.c;toast('تم المسح')}else{$('wipe').dataset.c=1;$('wipe').textContent='اضغط مرة ثانية للتأكيد'}};
+$('demo').onclick=()=>{demo();save();render();toast('تمت إعادة البيانات التجريبية')};
+route();
+}
+</script>
+</body>
+</html>
