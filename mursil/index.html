@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مُرسِل - زود استور</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#0f1a15;--mut:#6b7a73;--line:#e6ebe8;--pr:#0a7d4f;--pr2:#e7f4ee;--warn:#b7791f;--warn2:#fdf3e1;--err:#c0392b;--err2:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:#dfe5e2;color:var(--ink);display:flex;justify-content:center;min-height:100vh;-webkit-font-smoothing:antialiased}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);padding-bottom:84px;position:relative}
+.top{background:var(--ink);color:#fff;padding:20px 18px 54px;border-radius:0 0 26px 26px}
+.tb{display:flex;justify-content:space-between;align-items:center}
+.br{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#19c37d,#0a7d4f);display:grid;place-items:center}
+.av{width:34px;height:34px;border-radius:50%;background:#26352e;display:grid;place-items:center;font-size:13px}
+.hi{margin-top:18px;font-size:13px;color:#a9b8b1}.hi b{display:block;color:#fff;font-size:20px;font-weight:600;margin-top:2px}
+.conn{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-top:12px;padding:5px 10px;border-radius:20px;background:#26352e;color:#c9d6cf}
+.dot{width:7px;height:7px;border-radius:50%;background:#e0a33a}.dot.on{background:#19c37d;box-shadow:0 0 0 3px #19c37d33}
+.wrap{padding:0 16px;margin-top:-36px}
+.view{display:none}.view.on{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px #0f1a150a,0 6px 20px #0f1a1008}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ch h3{font-size:15px;font-weight:600}.ch a{font-size:12px;color:var(--pr);cursor:pointer;font-weight:500}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 6px 20px #0f1a1008}
+.k span{font-size:12px;color:var(--mut)}.k b{display:block;font-size:24px;font-weight:700;margin:4px 0 2px}.k small{font-size:11px;color:var(--pr)}
+.k.dark{background:var(--ink);color:#fff}.k.dark span{color:#a9b8b1}.k.dark small{color:#19c37d}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:6px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:var(--mut)}
+.chart i{width:100%;border-radius:6px 6px 3px 3px;background:var(--pr2);display:block}.chart div.t i{background:var(--pr)}
+.it{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.it:first-of-type{border-top:0}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--pr2);display:grid;place-items:center;flex-shrink:0}
+.it .tx{flex:1;min-width:0}.it .tx b{font-size:14px;font-weight:600;display:block}.it .tx small{font-size:12px;color:var(--mut)}
+.pill{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap}
+.p-ok{background:var(--pr2);color:var(--pr)}.p-w{background:var(--warn2);color:var(--warn)}.p-e{background:var(--err2);color:var(--err)}.p-m{background:#eef1f0;color:var(--mut)}
+.prog{height:5px;background:#eef1f0;border-radius:5px;margin-top:7px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pr);border-radius:5px;transition:width .4s}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--pr)}
+.st-t{font-size:12px;color:var(--mut)}.st-h{font-size:18px;font-weight:700;margin:2px 0 14px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px;font-weight:500}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fafbfa;border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--pr);background:#fff}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+.vars{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.vars span{font-size:12px;padding:4px 10px;border-radius:8px;background:var(--pr2);color:var(--pr);cursor:pointer}
+.drop{border:1.5px dashed #cdd6d1;border-radius:14px;padding:18px;text-align:center;font-size:13px;color:var(--mut);cursor:pointer;background:#fafbfa}
+.drop b{color:var(--ink);display:block;font-weight:600;margin-top:6px}
+.media{display:none;margin-top:10px;border-radius:12px;overflow:hidden}.media img,.media video{width:100%;display:block}
+.bub{background:#e7ffdb;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:13px;line-height:1.7;white-space:pre-wrap;margin-top:6px;box-shadow:0 1px 1px #0001}
+.phone{background:#efeae2;border-radius:14px;padding:12px}
+.opt{display:flex;gap:8px}.opt div{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-size:13px}
+.opt div b{display:block;font-size:14px;margin-bottom:2px}.opt div small{color:var(--mut);font-size:11px}.opt div.on{border-color:var(--pr);background:var(--pr2)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days span{text-align:center;padding:9px 0;border-radius:10px;border:1px solid var(--line);font-size:12px;cursor:pointer;background:#fafbfa}
+.days span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.rng{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}input[type=range]{padding:0;border:0;accent-color:var(--pr);background:none}
+.sum{background:#fafbfa;border-radius:14px;padding:4px 14px;margin-top:10px}.sum div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.sum div:first-child{border:0}.sum span{color:var(--mut)}
+.safe{display:flex;gap:10px;align-items:flex-start;background:var(--pr2);border-radius:14px;padding:12px;font-size:12px;color:#14573b;margin-top:12px;line-height:1.6}
+.btns{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:600;font-size:15px;background:var(--pr);color:#fff;cursor:pointer}.btn.s{background:#eef1f0;color:var(--ink);flex:.5}
+.qr{width:180px;height:180px;margin:6px auto 12px;display:grid;grid-template-columns:repeat(21,1fr);padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px}.qr i{background:var(--ink)}
+.ol{font-size:13px;color:var(--mut);line-height:2;padding-right:18px;text-align:right}
+nav{position:fixed;bottom:0;width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px 10px}
+nav button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer}
+nav button.on{color:var(--pr);font-weight:600}nav button.new svg{background:var(--pr);border-radius:14px;padding:9px;width:42px;height:42px;margin-top:-22px;box-shadow:0 6px 14px #0a7d4f55;stroke:#fff}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-90px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;transition:.3s;z-index:9}.toast.on{transform:translate(-50%,0)}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--pr)}.live:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pr);animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.3}}
+.demo{background:var(--warn2);color:var(--warn);font-size:11px;text-align:center;padding:6px}
+</style></head><body><div class="app">
+<div class="demo">نسخة تجريبية للعرض — الإرسال هنا محاكاة</div>
+<div class="top"><div class="tb"><div class="br"><div class="mk"><svg style="stroke:#fff"><path d="M4 12l5 5L20 6"/></svg></div>مُرسِل</div><div class="av">ز</div></div>
+<div class="hi">مساء الخير<b>زود استور</b></div>
+<div class="conn"><span class="dot" id="dot"></span><span id="ct">واتساب غير مربوط</span></div></div>
+<div class="wrap">
+<section class="view on" id="v-home">
+ <div class="kpi"><div class="k dark"><span>رسائل هذا الشهر</span><b>1,284</b><small>▲ 18% عن الشهر الماضي</small></div><div class="k"><span>نسبة الوصول</span><b>97.6%</b><small>ممتاز</small></div><div class="k"><span>ردود الزبائن</span><b>142</b><small>▲ 31 هذا الأسبوع</small></div><div class="k"><span>حملات نشطة</span><b id="na">2</b><small style="color:var(--mut)">تشتغل تلقائياً</small></div></div>
+ <div class="card" style="margin-top:12px"><div class="ch"><h3>الإرسال آخر 7 أيام</h3><span class="pill p-m">رسالة/يوم</span></div><div class="chart" id="chart"></div></div>
+ <div class="card"><div class="ch"><h3>الحملات</h3><a onclick="go('sched')">عرض الكل</a></div><div id="homeC"></div></div>
+</section>
+<section class="view" id="v-new"><div class="card">
+ <div class="steps" id="stp"><i></i><i></i><i></i><i></i></div>
+ <div id="w0"><div class="st-t">الخطوة 1 من 4</div><div class="st-h">محتوى الرسالة</div>
+  <label>اسم الحملة</label><input id="cn" value="عرض نهاية السنة">
+  <label>نص الرسالة</label><textarea id="msg">هلا {الاسم} 🌟
+بمناسبة نهاية السنة، خصم 25% على كل منتجات زود استور لين نهاية الشهر.
+رد بكلمة "عرض" ونرسلك الكتالوج.</textarea>
+  <div class="vars"><span onclick="ins('{الاسم}')">+ الاسم</span><span onclick="ins('{المدينة}')">+ المدينة</span><span onclick="ins('{آخر_طلب}')">+ آخر طلب</span></div>
+  <label>مرفق (صورة أو فيديو)</label>
+  <div class="drop" onclick="fl.click()"><svg><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>اضغط لرفع ملف</b>JPG · PNG · MP4 — الفيديو الكبير ينضغط تلقائياً</div>
+  <input type="file" id="fl" accept="image/*,video/*" hidden><div class="media" id="md"></div>
+ </div>
+ <div id="w1" hidden><div class="st-t">الخطوة 2 من 4</div><div class="st-h">المستلمين</div><div id="lists"></div>
+  <label>أو استيراد قائمة جديدة</label><div class="drop"><svg><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg><b>ملف Excel أو CSV، أو سحب من جهات الاتصال والقروبات</b>عمود للاسم وعمود للرقم</div></div>
+ <div id="w2" hidden><div class="st-t">الخطوة 3 من 4</div><div class="st-h">الجدولة</div>
+  <div class="opt"><div id="o0" onclick="om(0)"><b>إرسال الآن</b><small>يبدأ فوراً</small></div><div id="o1" class="on" onclick="om(1)"><b>جدولة تلقائية</b><small>حسب أيام وأوقات</small></div></div>
+  <div id="sc"><label>أيام الإرسال</label><div class="days" id="days"></div>
+   <div class="row"><div><label>من</label><input type="time" value="10:00"></div><div><label>إلى</label><input type="time" value="21:00"></div></div>
+   <div class="row"><div><label>تاريخ البداية</label><input type="date" value="2026-12-21"></div><div><label>تاريخ النهاية</label><input type="date" value="2026-12-31"></div></div>
+   <label>التكرار</label><select><option>أسبوعياً بنفس الأيام</option><option>يومياً</option><option>شهرياً</option><option>مرة واحدة</option></select></div>
+  <label>الحد اليومي: <b id="lv">60</b> رسالة</label><input type="range" min="10" max="1000" value="60" oninput="lv.textContent=this.value"><div class="rng"><span>آمن</span><span>سريع</span></div>
+  <div class="safe"><svg style="flex-shrink:0;stroke:#0a7d4f"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><div><b>حماية الرقم مفعّلة</b><br>فاصل عشوائي بين الرسائل، صياغة متغيرة، وتوقف تلقائي عند أي تحذير من واتساب.</div></div></div>
+ <div id="w3" hidden><div class="st-t">الخطوة 4 من 4</div><div class="st-h">مراجعة وتأكيد</div>
+  <div class="phone"><div style="font-size:11px;color:#667;text-align:center">معاينة عند الزبون</div><div class="media" id="md2" style="margin-top:8px"></div><div class="bub" id="bub"></div></div><div class="sum" id="sum"></div></div>
+ <div class="btns"><button class="btn s" id="bk" onclick="nx(-1)">رجوع</button><button class="btn" id="nb" onclick="nx(1)">التالي</button></div>
+</div></section>
+<section class="view" id="v-sched">
+ <div class="card"><div class="ch"><h3>الأسبوع القادم</h3><span class="pill p-ok">تلقائي</span></div><div class="days" id="wk" style="pointer-events:none"></div></div>
+ <div class="card"><div class="ch"><h3>كل الحملات</h3></div><div id="allC"></div></div>
+</section>
+<section class="view" id="v-rep">
+ <div class="card"><div class="ch"><h3 id="rn">التقرير المباشر</h3><span class="live" id="lvv" hidden>يرسل الآن</span></div>
+  <div class="kpi" style="grid-template-columns:repeat(3,1fr)"><div class="k" style="box-shadow:none;background:#fafbfa"><span>وصلت</span><b id="a">0</b></div><div class="k" style="box-shadow:none;background:#fafbfa"><span>بالانتظار</span><b id="b">0</b></div><div class="k" style="box-shadow:none;background:#fafbfa"><span>فشلت</span><b id="c">0</b></div></div>
+  <div class="prog" style="height:7px;margin-top:12px"><i id="pb" style="width:0"></i></div></div>
+ <div class="card"><div class="ch"><h3>السجل</h3><a>تصدير Excel</a></div><div id="log"><div style="font-size:13px;color:var(--mut);text-align:center;padding:14px">ما في إرسال حالياً</div></div></div>
+</section>
+<section class="view" id="v-con"><div class="card" style="text-align:center">
+ <div class="st-h" style="margin-bottom:4px">ربط واتساب</div><div class="st-t">مرة وحدة بس، والرقم يضل مربوط</div>
+ <div class="qr" id="qr"></div>
+ <ol class="ol"><li>افتح واتساب على جوالك</li><li>الإعدادات ← الأجهزة المرتبطة</li><li>ربط جهاز وامسح الكود</li></ol>
+ <div class="btns"><button class="btn" onclick="link()">محاكاة المسح</button></div>
+</div></section>
+</div>
+<nav>
+ <button class="on" data-v="home" onclick="go('home')"><svg><path d="M3 11l9-7 9 7v9H3z"/></svg>الرئيسية</button>
+ <button data-v="sched" onclick="go('sched')"><svg><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>الجدول</button>
+ <button class="new" data-v="new" onclick="nw()"><svg><path d="M12 5v14M5 12h14"/></svg></button>
+ <button data-v="rep" onclick="go('rep')"><svg><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقارير</button>
+ <button data-v="con" onclick="go('con')"><svg><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>الربط</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);let linked=0,step=0,mode=1,media=null;
+const DN=['سبت','أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة'];let sel=[0,1,2,3,4];
+const L=[{n:'الزبائن المهتمين',c:240},{n:'اشتروا آخر 3 شهور',c:118},{n:'زبائن العرض السابق',c:76}];let lsel=0;
+let C=[{n:'تذكير الزبائن المهتمين',d:'أحد وأربعاء · 10ص–1م',s:'نشطة',p:64,t:'p-ok'},{n:'عرض الويكند',d:'خميس وجمعة · 4م–9م',s:'نشطة',p:38,t:'p-ok'},{n:'وصول منتجات جديدة',d:'انتهت 10 ديسمبر',s:'مكتملة',p:100,t:'p-m'}];
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)}
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('v-'+v).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v&&v!='new'));scrollTo(0,0)}
+function nw(){step=0;rs();go('new')}
+const cd=[42,58,60,0,55,60,47];$('chart').innerHTML=cd.map((v,i)=>`<div class="${i==6?'t':''}"><i style="height:${v?v*1.5:4}px"></i>${DN[(i+1)%7]}</div>`).join('');
+function camp(c){return `<div class="it"><div class="ic"><svg style="stroke:#0a7d4f"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/></svg></div><div class="tx"><b>${c.n}</b><small>${c.d}</small><div class="prog"><i style="width:${c.p}%"></i></div></div><span class="pill ${c.t}">${c.s}</span></div>`}
+function rc(){$('homeC').innerHTML=C.slice(0,3).map(camp).join('');$('allC').innerHTML=C.map(camp).join('');$('na').textContent=C.filter(c=>c.s=='نشطة').length;
+ $('wk').innerHTML=DN.map((d,i)=>{const y=[1,4,5,6].includes(i);return `<span class="${y?'on':''}">${d}<br><b style="font-size:13px">${y?60:'–'}</b></span>`}).join('')}
+function rs(){[0,1,2,3].forEach(i=>$('w'+i).hidden=i!=step);document.querySelectorAll('#stp i').forEach((x,i)=>x.classList.toggle('on',i<=step));$('bk').style.display=step?'':'none';$('nb').textContent=step==3?(mode?'تفعيل الجدولة':'ابدأ الإرسال'):'التالي';if(step==3)rv()}
+function nx(d){if(step==3&&d>0)return fin();step+=d;rs();scrollTo(0,0)}
+function ins(v){const t=$('msg');t.setRangeText(v,t.selectionStart,t.selectionEnd,'end');t.focus()}
+function rl(){$('lists').innerHTML=L.map((l,i)=>`<div class="it" style="cursor:pointer" onclick="lsel=${i};rl()"><div class="ic"><svg style="stroke:#0a7d4f"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 4a3 3 0 0 1 0 6M21 20c0-2-1-4-3-5"/></svg></div><div class="tx"><b>${l.n}</b><small>${l.c} رقم</small></div><span class="pill ${i==lsel?'p-ok':'p-m'}">${i==lsel?'محددة':'اختيار'}</span></div>`).join('')}
+function rd(){$('days').innerHTML=DN.map((d,i)=>`<span class="${sel.includes(i)?'on':''}" onclick="sel=sel.includes(${i})?sel.filter(x=>x!=${i}):[...sel,${i}];rd()">${d}</span>`).join('')}
+function om(m){mode=m;$('o0').classList.toggle('on',!m);$('o1').classList.toggle('on',!!m);$('sc').style.display=m?'':'none'}
+$('fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);media=f.type.startsWith('video')?`<video src="${u}" controls></video>`:`<img src="${u}">`;$('md').innerHTML=media;$('md').style.display='block'}
+function rv(){const l=L[lsel],lim=+$('lv').textContent;$('bub').textContent=$('msg').value.replace('{الاسم}','أحمد').replace('{المدينة}','مسقط').replace('{آخر_طلب}','سماعة لاسلكية');
+ $('md2').innerHTML=media||'';$('md2').style.display=media?'block':'none';
+ $('sum').innerHTML=`<div><span>الحملة</span><b>${$('cn').value}</b></div><div><span>المستلمين</span><b>${l.n} · ${l.c}</b></div><div><span>الإرسال</span><b>${mode?sel.map(i=>DN[i]).join('، '):'فوراً'}</b></div><div><span>الحد اليومي</span><b>${lim} رسالة</b></div><div><span>المدة المتوقعة</span><b>${Math.ceil(l.c/lim)} أيام إرسال</b></div>`}
+function fin(){if(mode){C.unshift({n:$('cn').value,d:sel.map(i=>DN[i]).join('، ')+' · 10ص–9م',s:'مجدولة',p:0,t:'p-w'});rc();toast('✓ تم تفعيل الجدولة، التطبيق يكمل لحاله');go('home');return}
+ if(!linked){toast('اربط واتساب أول');go('con');return}run()}
+function link(){linked=1;$('dot').classList.add('on');$('ct').textContent='مربوط ✓';toast('✓ تم ربط واتساب');go('home')}
+const NM=['أحمد','محمد','سالم','خالد','فاطمة','مريم','سعيد','نورة','هند','علي'];
+function run(){const n=30;let s=0,f=0;$('log').innerHTML='';$('rn').textContent=$('cn').value;$('lvv').hidden=0;go('rep');
+ const t=i=>{if(i>=n){$('lvv').hidden=1;toast('✓ اكتملت الحملة');return}const ok=Math.random()>.05;ok?s++:f++;
+  $('log').insertAdjacentHTML('afterbegin',`<div class="it"><div class="ic" style="background:${ok?'var(--pr2)':'var(--err2)'}"><svg style="stroke:${ok?'#0a7d4f':'#c0392b'}">${ok?'<path d="M5 12l5 5L20 7"/>':'<path d="M6 6l12 12M18 6L6 18"/>'}</svg></div><div class="tx"><b>${NM[i%10]}</b><small dir="ltr" style="display:block;text-align:right">+968 9${Math.floor(1e6+Math.random()*9e6)}</small></div><span class="pill ${ok?'p-ok':'p-e'}">${ok?'وصلت':'فشلت'}</span></div>`);
+  $('a').textContent=s;$('c').textContent=f;$('b').textContent=n-i-1;$('pb').style.width=(i+1)/n*100+'%';setTimeout(()=>t(i+1),350+Math.random()*600)};t(0)}
+let q='';for(let r=0;r<21;r++)for(let c=0;c<21;c++){const R=r>13?r-14:r,Cc=c>13?c-14:c,inF=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);const on=inF?(R==0||R==6||Cc==0||Cc==6||(R>=2&&R<=4&&Cc>=2&&Cc<=4)):Math.random()>.52;q+=`<i style="opacity:${on?1:0}"></i>`}$('qr').innerHTML=q;
+rl();rd();rc();rs();
+</script></body></html>
